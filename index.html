@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meespon MVP</title>
+<meta name="claude:search" content="Meespon helps event organizer teams find sponsors: a public site with Event Discover and Sponsor Discover, sign-up and team onboarding, and a workspace where a team tracks deals, follow-ups and proposals. White pages with a navy sidebar and one blue accent, Thai interface; similar to a lightweight CRM plus a jobs-board style discovery page. Earlier: A clickable prototype of a sponsorship workspace for event organizer teams. A team sees today's follow-ups across events, event health and workload, finds and adds companies, sends proposals that assemble from team and event data, and tracks each deal; a journey page maps every task to three clicks or fewer. White surfaces, navy ink and one blue accent with line icons, Thai interface; similar to a lightweight CRM or deal tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131c);--sub:light-dark(#f6f7f9,#161a25);--hov:light-dark(#f1f3f7,#1c2130);--line:light-dark(#e6e8ee,#262b3a);--ink:light-dark(#141d3b,#eceff6);--ink2:light-dark(#4b5470,#b4bad0);--mute:light-dark(#7d859c,#8a91a8);--acc:light-dark(#2f4fd8,#7086ff);--acci:light-dark(#2a46c4,#9aaaff);--accs:light-dark(#eef1fd,#1c2447);--ok:light-dark(#1a7f57,#4cc493);--oks:light-dark(#e8f5ef,#14301f);--warn:light-dark(#9a6412,#e2b45a);--warns:light-dark(#fdf5e6,#33280f);--bad:light-dark(#c13f2b,#ff8a75);--bads:light-dark(#fcefec,#3a1c17);--fix:light-dark(#fffbea,#2a2512);--fixl:light-dark(#f0dc8a,#6b5a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.25}
+h1{font-size:26px}h2{font-size:18px}h3{font-size:15px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.ic{flex:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:linear-gradient(to right,#141d3b 248px,var(--bg) 0)}
+aside{padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;background:#141d3b;color:#dfe4f7}
+.brand{display:flex;align-items:center;gap:8px;padding:0 8px 20px;font-size:20px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.brand i{width:24px;height:24px;border-radius:6px;background:#fff;display:grid;place-items:center;color:#141d3b}
+.navlbl{font-size:12px;color:#8f9ac0;padding:20px 8px 4px}
+.nv{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:start;cursor:pointer;color:#c9d0ea;font-weight:500;transition:background-color .15s,color .15s}
+.nv .ic{color:#8f9ac0}
+.nv:hover{background:rgb(255 255 255/.08);color:#fff}
+.nv.on{background:#2f4fd8;color:#fff}.nv.on .ic{color:#fff}
+.nv small{margin-inline-start:auto;font-size:12px;color:#8f9ac0;font-weight:400}.nv.on small{color:#dfe4ff}
+.swm .nv{color:var(--ink)}.swm .nv:hover{background:var(--hov);color:var(--ink)}.swm .nv .ic,.swm .nv small{color:var(--mute)}
+.nv+.nv{margin-top:2px}
+.sw{position:relative}
+.swb{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:1px solid rgb(255 255 255/.12);border-radius:10px;background:rgb(255 255 255/.06);color:#fff;cursor:pointer;text-align:start;min-height:48px}
+.swb:hover{background:rgb(255 255 255/.1)}
+.swb b{font-weight:500;flex:1}.swb .ic,.swb small{color:#8f9ac0!important}
+.ta{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600;flex:none}
+.swm{position:absolute;z-index:20;inset-inline:0;top:calc(100% + 4px);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 8px 24px rgb(20 29 59/.12)}
+.side-ft{margin-top:auto;padding-top:16px;border-top:1px solid rgb(255 255 255/.1);display:grid;gap:2px}
+.tg{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 8px;font-size:13px;color:#c9d0ea;cursor:pointer}
+.tg input{width:16px;height:16px;accent-color:var(--acc)}
+header.top{display:flex;align-items:center;gap:12px;height:60px;padding:0 32px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
+.crumb{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.crumb b{color:var(--ink);font-weight:500}.crumb .ic{color:var(--line)}
+.crumb button{border:0;background:none;padding:0;color:var(--mute);cursor:pointer}.crumb button:hover{color:var(--ink)}
+.ib{position:relative;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--ink2)}
+.ib:hover{background:var(--hov)}
+.ib em{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--bad);color:#fff;border-radius:9px;font:600 11px/18px "IBM Plex Sans Thai";min-width:18px;padding:0 4px;font-style:normal}
+.me{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;flex:none}
+.menu{display:none}
+main{padding:32px;max-width:1320px}
+@media(max-width:900px){.app{grid-template-columns:1fr;background:var(--bg)}aside{position:fixed;inset:0 auto 0 0;width:280px;z-index:35;transform:translateX(-100%);transition:transform .2s}body.navopen aside{transform:none;box-shadow:0 0 0 100vmax rgb(11 16 34/.4)}.menu{display:grid}header.top{padding:0 16px}main{padding:20px 16px 80px}.me span{display:none}}
+</style>
+<div id="site"></div>
+<div class="app" id="appShell">
+<aside id="side">
+ <div class="brand"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></i>Meespon</div>
+ <div class="sw" id="sw"></div>
+ <div class="navlbl">ทีม</div><div id="navTeam"></div>
+ <div class="navlbl">อีเว้นท์</div><div id="navEv"></div>
+ <div class="side-ft">
+  <div id="acc"></div>
+ </div>
+</aside>
+<div>
+ <header class="top">
+  <button class="ib menu" data-a="menu" aria-label="เมนู"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="crumb" id="crumb"></div>
+  <button class="ib" style="margin-inline-start:auto" data-a="go" data-v="overview" aria-label="งานที่ต้องทำวันนี้"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em id="bellN">0</em></button>
+  <div class="me" id="meBox"></div>
+ </header>
+ <main id="main"><p>กำลังโหลด…</p></main>
+</div>
+</div>
+<div id="drawer"></div>
+<div id="pvw"></div>
+<div id="modal"></div>
+
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid transparent;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{background:var(--acci)}
+.btn.sec{background:var(--bg);color:var(--ink);border-color:var(--line)}.btn.sec:hover{background:var(--hov)}
+.btn.sm{min-height:32px;padding:4px 12px;font-size:13px;border-radius:8px;gap:6px}
+.btn.txt{background:none;color:var(--acci);padding:4px 8px;min-height:32px}.btn.txt:hover{background:var(--accs)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px;width:100%;min-height:40px;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+textarea{min-height:88px;resize:vertical;line-height:1.55}
+.fl{display:grid;gap:4px;margin-bottom:16px}.fl>span{font-size:13px;color:var(--ink2);font-weight:500}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{margin-inline-start:auto}
+.grid{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.ph{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ph p{color:var(--mute);font-size:14px;margin-top:4px}
+.shd{display:flex;align-items:center;gap:12px;margin:36px 0 12px;flex-wrap:wrap}
+.shd p{color:var(--mute);font-size:13px}
+.muted{color:var(--mute)}.s13{font-size:13px}.s14{font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:20px;padding:0 8px;border-radius:6px;background:var(--sub);color:var(--ink2);white-space:nowrap}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.warn{background:var(--warns);color:var(--warn)}.pill.bad{background:var(--bads);color:var(--bad)}.pill.acc{background:var(--accs);color:var(--acci)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.src{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:18px;padding:0 8px;border-radius:9px;border:1px dashed currentColor;color:var(--acci);white-space:nowrap;font-weight:500}
+.fix{display:flex;gap:8px;align-items:flex-start;background:var(--fix);border:1px solid var(--fixl);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5;margin:12px 0;color:var(--ink2)}
+.fix .ic{color:var(--warn);margin-top:2px}
+body.nonotes .fix{display:none}
+.stub{--c:var(--accs);width:52px;flex:none;padding:6px 0;text-align:center;color:var(--acci);border-radius:8px;background:radial-gradient(circle at 0 50%,transparent 5px,var(--c) 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,var(--c) 5.5px) right/51% 100% no-repeat}
+.stub b{display:block;font-size:20px;font-weight:600;line-height:1.1}.stub small{font-size:11px}
+.lg{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:600;flex:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;z-index:60;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgb(20 29 59/.2);animation:up .2s ease-out}
+.toast button{background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer;font-size:13px}
+@keyframes up{from{opacity:0;transform:translate(-50%,6px)}}
+</style>
+
+<style>
+.queue{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.qh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--sub);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:4px 12px;font-size:13px;color:var(--ink2);cursor:pointer;min-height:30px}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgb(20 29 59/.1)}
+.qi{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px}
+.qi+.qi{border-top:1px solid var(--line)}
+.qi .qic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.qi b{font-weight:500}.qi p{font-size:13px;color:var(--mute)}
+.qi .acts{display:flex;gap:8px;align-items:center}
+@media(max-width:640px){.qi{grid-template-columns:36px minmax(0,1fr)}.qi .acts{grid-column:2}}
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.evc{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;cursor:pointer;transition:border-color .15s,background-color .15s;background:var(--bg);text-align:start;color:inherit}
+.evc:hover{border-color:var(--mute)}
+.evc h3{font-size:16px}
+.bar{height:6px;border-radius:3px;background:var(--sub);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.wl{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.wl+.wl{border-top:1px solid var(--line)}
+.wl .bar{margin-top:4px}
+.stat .n{font-size:32px;font-weight:600;line-height:1.1;margin:4px 0}
+.stat p{font-size:13px;color:var(--mute)}
+</style>
+
+<style>
+.ehead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ehead .stub{width:64px;padding:8px 0}.ehead .stub b{font-size:26px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0;overflow-x:auto}
+.tabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 12px;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;font-weight:500;margin-bottom:-1px;flex:none}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.tabs button em{font-style:normal;font-size:12px;color:var(--mute)}
+.goal{border:1px solid var(--line);border-radius:14px;padding:24px}
+.goal .big{font-size:40px;font-weight:600;line-height:1.1}
+.gbar{display:flex;height:36px;border-radius:8px;overflow:hidden;gap:2px;margin:20px 0 8px;background:var(--sub)}
+.gbar span{background:var(--acc);display:flex;align-items:center;padding:0 8px;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden}
+.gbar span.pot{background:repeating-linear-gradient(135deg,var(--accs) 0 6px,light-dark(#dfe5fb,#253058) 6px 12px);color:var(--acci)}
+.glg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.glg span{display:inline-flex;align-items:center;gap:6px}
+.glg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.kp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media(max-width:1000px){.kp{grid-template-columns:1fr}}
+.kst{display:grid;gap:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:8px;padding:4px 10px;min-height:32px;font-size:13px;cursor:pointer}
+.chip:hover{background:var(--hov)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip em{font-style:normal;color:var(--mute)}.chip.on em{color:inherit;opacity:.7}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-size:12px;color:var(--mute);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background-color .15s}tbody tr:hover{background:var(--sub)}
+td select{min-height:32px;padding:4px 8px;font-size:13px;width:auto;max-width:160px}
+.st-todo{--sb:light-dark(#eef0f4,#232838);--sc:light-dark(#4b5470,#b4bad0)}
+.st-sent{--sb:light-dark(#fdf1dc,#33270f);--sc:light-dark(#8a5a0c,#e8b860)}
+.st-talk{--sb:light-dark(#e9edfd,#1c2447);--sc:light-dark(#2a46c4,#9aaaff)}
+.st-deal{--sb:light-dark(#e3f5ec,#12301f);--sc:light-dark(#13744d,#5fd3a0)}
+.st-done{--sb:#13744d;--sc:#fff}
+.st-lost{--sb:light-dark(#fce9e6,#3a1c17);--sc:light-dark(#b8361f,#ff8a75)}
+.stp{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--sb);color:var(--sc);font-size:12px;font-weight:500;white-space:nowrap;line-height:20px}
+select.stsel{background-color:var(--sb);color:var(--sc);border-color:transparent;font-weight:500;border-radius:999px;padding-inline:12px}
+select.stsel option{background:var(--bg);color:var(--ink)}
+.thb{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.thb:hover,.thb.on{color:var(--ink)}.thb .ic{opacity:.5}.thb.on .ic{opacity:1}
+
+.cn{display:flex;gap:12px;align-items:center}.cn .lg{width:32px;height:32px;font-size:12px;border-radius:8px}
+.cn button{border:0;background:none;padding:0;font-weight:500;cursor:pointer;text-align:start}.cn button:hover{color:var(--acci)}
+.st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.due{color:var(--bad);font-weight:500}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<style>
+.pg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.pg2{grid-template-columns:1fr}}
+.paper{background:#fff;color:#141d3b;border-radius:6px;padding:40px 40px 32px;box-shadow:0 1px 2px rgb(20 29 59/.06),0 12px 40px rgb(20 29 59/.1);border:1px solid #eceef3;position:relative}
+.paper .hd{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:2px solid #141d3b;margin-bottom:8px}
+.paper h2{font-size:24px}
+.paper h4{margin:24px 0 8px;font-size:13px;color:#7d859c;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.paper p{font-size:14px;margin-bottom:4px}
+.paper .src{color:#2a46c4}
+.paper .fig{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0}
+.paper .fig b{display:block;font-size:22px;font-weight:600}.paper .fig small{color:#7d859c;font-size:12px}
+.tier{border:1px solid #e6e8ee;border-radius:10px;padding:12px 16px;margin:8px 0}
+.tier b{font-weight:600}
+.miss{color:#c13f2b;font-size:13px}
+.ready{display:flex;align-items:center;gap:16px}
+.ring{--p:0;width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--sub) 0);display:grid;place-items:center;flex:none}
+.ring b{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600}
+.ml{display:grid;gap:4px;margin-top:12px}
+.ml div{display:flex;align-items:center;gap:8px;font-size:13px;min-height:32px}
+.ml .ic{color:var(--mute)}
+.te{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.ro{background:var(--sub);border-radius:8px;padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+</style>
+
+<style>
+.lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:1fr}}
+.flt{position:sticky;top:84px}
+.flt h3{font-size:13px;color:var(--mute);font-weight:500;margin:20px 0 4px}
+.flt label{display:flex;gap:10px;align-items:center;min-height:32px;font-size:14px;cursor:pointer}
+.flt label em{margin-inline-start:auto;font-style:normal;color:var(--mute);font-size:12px}
+.flt input[type=checkbox]{width:16px;height:16px;min-height:0;accent-color:var(--acc)}
+.ctx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sub);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.ctx select{width:auto;min-width:200px}
+.sb{position:relative}.sb .ic{position:absolute;left:12px;top:11px;color:var(--mute)}.sb input{padding-left:38px}
+.co{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;padding:16px 0;align-items:start}
+.co+.co{border-top:1px solid var(--line)}
+.co h3{font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.co h3 button{border:0;background:none;padding:0;font:inherit;cursor:pointer}.co h3 button:hover{color:var(--acci)}
+.co .d{font-size:14px;color:var(--ink2);margin:4px 0 8px}
+.co .tags{display:flex;gap:6px;flex-wrap:wrap}
+.co .acts{display:flex;gap:8px;align-items:center}
+.co .acts input{width:16px;height:16px;min-height:0;accent-color:var(--acc)}
+@media(max-width:640px){.co{grid-template-columns:40px minmax(0,1fr)}.co .acts{grid-column:2}}
+.bulk{position:sticky;bottom:16px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px rgb(20 29 59/.2);margin-top:16px}
+.bulk .btn{background:var(--bg);color:var(--ink)}
+.info{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:12px 0}
+.info+.info{border-top:1px solid var(--line)}.info .ic{color:var(--mute);margin-top:2px}
+.info b{font-weight:500;display:block;font-size:13px;color:var(--mute)}
+.past{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.past div{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center}
+.past .ic{color:var(--acci)}
+.mem{display:flex;gap:12px;align-items:center;padding:8px 0}.mem+.mem{border-top:1px solid var(--line)}
+.mem select{width:auto;min-height:32px;padding:4px 8px;font-size:13px;margin-inline-start:auto}
+</style>
+
+<style>
+.dw{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgb(11 16 34/.32)}
+.dwp{background:var(--bg);width:min(520px,100%);height:100%;overflow:auto;padding:24px;box-shadow:-8px 0 32px rgb(11 16 34/.16);animation:sl .2s ease-out}
+@keyframes sl{from{transform:translateX(16px);opacity:0}}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:20px 0 6px}
+.steps i{height:4px;border-radius:2px;background:var(--sub)}.steps i.on{background:var(--acc)}
+.stl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;color:var(--mute)}
+.nx{border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0}
+.nx h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}.nx h3 .ic{color:var(--acci)}
+.msg{background:var(--sub);border-radius:12px;padding:12px;font-size:14px;margin:8px 0}
+.msg.us{background:var(--accs);margin-inline-start:32px}
+.msg small{display:block;color:var(--mute);font-size:12px;margin-bottom:2px}
+.chk{display:flex;gap:10px;align-items:center;min-height:36px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--acc)}
+.tl{display:grid;gap:8px;font-size:13px;color:var(--ink2)}
+.tl div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px}.tl span{color:var(--mute)}
+.md{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgb(11 16 34/.32);padding:16px}
+.mdp{background:var(--bg);border-radius:16px;padding:24px;width:min(440px,100%);max-height:90vh;overflow:auto;box-shadow:0 16px 48px rgb(11 16 34/.2);animation:up2 .2s ease-out}
+@keyframes up2{from{opacity:0;transform:translateY(6px)}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;margin-top:8px;text-align:start}
+.opt:hover:not(:disabled){background:var(--hov)}.opt:disabled{opacity:.5;cursor:default}
+</style>
+
+<style>
+.jstages{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.js{flex:0 0 240px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.js .n{width:28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acci);display:grid;place-items:center;font-size:13px;font-weight:600}
+.js h3{font-size:15px}
+.js p{font-size:13px;color:var(--ink2)}
+.js .pain{color:var(--bad)}
+.jt td:first-child{min-width:180px}
+.path{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.path span{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--sub);color:var(--ink2);white-space:nowrap}
+.path .ic{color:var(--mute)}
+.cc{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:600;font-size:13px;background:var(--oks);color:var(--ok)}
+</style>
+
+<style>
+.pbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:8px 8px 8px 16px;background:var(--sub);border-radius:12px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;margin-top:8px}
+@media(max-width:1000px){.prof{grid-template-columns:1fr}}
+.phero{display:flex;gap:20px;align-items:center}
+.ptag{color:var(--ink2);margin:4px 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.plogo{position:relative;border-radius:22%;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:600;flex:none}
+label.plogo{cursor:pointer}
+.plogo img{width:100%;height:100%;object-fit:cover}
+.cam{position:absolute;right:4px;bottom:4px;width:28px;height:28px;border-radius:50%;background:rgb(20 29 59/.75);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+.plogo:hover .cam,.plogo:focus-within .cam{opacity:1}
+@media(hover:none){.cam{opacity:1}}
+.ptabs{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--line);margin:24px 0 0;flex-wrap:wrap}
+.ptabs button{border:0;background:none;padding:10px 12px;color:var(--mute);font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ptabs button:hover{color:var(--ink)}.ptabs button.on{color:var(--ink);border-color:var(--ink)}
+.ptabs a{display:inline-flex;gap:6px;align-items:center;color:var(--acci);font-size:14px;text-decoration:none;padding:8px 0}
+.prof section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}.prof section:last-child{border:0}
+.prof section>h2{margin-bottom:12px}
+.lead{font-size:16px;line-height:1.75}
+.sh{font-size:14px;color:var(--mute);font-weight:500;margin:20px 0 6px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.pc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);text-align:start;padding:0;color:inherit;font:inherit;display:block}
+button.pc{cursor:pointer;transition:border-color .15s}button.pc:hover{border-color:var(--mute)}
+.pcb{padding:12px 16px}.pcb b{font-weight:500}
+.slot{position:relative;width:100%;background:var(--sub);display:grid;place-items:center;overflow:hidden;color:var(--mute)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+label.slot.empty{cursor:pointer;gap:4px;font-size:13px;border:1px dashed var(--line);align-content:center}label.slot.empty:hover{background:var(--hov)}
+.cover .slot{border-radius:16px}
+.cover{margin-bottom:8px}.cover .slot img{object-position:center 40%}
+.rep{position:absolute;right:8px;bottom:8px;display:inline-flex;gap:6px;align-items:center;background:rgb(20 29 59/.75);color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.gi{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--sub)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.gi .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgb(20 29 59/.7);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.gi:hover .x,.gi .x:focus-visible{opacity:1}
+@media(hover:none){.gi .x{opacity:1}}
+.gi.add{display:grid;place-items:center;align-content:center;gap:4px;border:1px dashed var(--line);background:var(--bg);color:var(--mute);font-size:13px;cursor:pointer}.gi.add:hover{background:var(--hov)}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.mc{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mc select{width:auto;min-height:28px;padding:2px 6px;font-size:13px;margin-top:4px}
+.pside{display:grid;gap:16px;position:sticky;top:84px}
+@media(max-width:1000px){.pside{position:static}}
+.psc{display:grid;justify-items:center;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px;text-align:center}
+.psc b{font-weight:600}
+.facts div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-size:14px}
+.facts span{color:var(--mute);flex:none}.facts b{font-weight:500;text-align:end}
+.facts input{max-width:170px;min-height:34px;padding:4px 8px}
+.soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.soc a{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--ink2)}.soc a:hover{background:var(--hov)}
+.cr{display:grid;grid-template-columns:16px 72px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;font-size:14px}
+.cr+.cr{border-top:1px solid var(--line)}
+.cr .ic{color:var(--mute)}.cr>span{color:var(--mute);font-size:13px}.cr b{font-weight:500;overflow-wrap:anywhere}.cr a{color:var(--acci);text-decoration:none}
+.cr input{min-height:34px;padding:4px 8px}
+.cp{display:flex;gap:12px;align-items:center;padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.h1i{font-size:20px;font-weight:600}
+</style>
+
+<style>
+.tw{overflow-x:auto}
+.dt{min-width:1000px}tr.rowc{cursor:pointer}.dt td{padding:10px 8px;white-space:nowrap}.dt th{padding:8px}.dt td:nth-child(2){white-space:normal;min-width:150px;max-width:200px}
+@media(max-width:700px){.dt{min-width:0}.dt td{white-space:normal}}
+.dt .note{display:inline-block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.dt.ed input{min-height:34px;padding:4px 8px;min-width:120px}
+.cpy{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.ib2{width:28px;height:28px;border:0;border-radius:6px;background:none;color:var(--mute);display:inline-grid;place-items:center;cursor:pointer;flex:none}.ib2:hover{background:var(--hov);color:var(--ink)}
+.cr{grid-template-columns:16px 64px minmax(0,1fr) auto!important}
+.ced summary{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--acci);cursor:pointer;margin-top:8px;list-style:none}.ced summary::-webkit-details-marker{display:none}
+.bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 8px}
+@media(max-width:760px){.bigs{grid-template-columns:1fr}}
+.bs{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.bi{width:56px;height:56px;border-radius:16px;background:var(--accs);color:var(--acci);display:grid;place-items:center;flex:none}
+.bn{font-size:36px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.bs p{font-size:13px;color:var(--mute);margin-top:4px}
+.bs input{margin-bottom:4px}
+.org{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--ink2);transition:background-color .15s}.org:hover{background:var(--hov)}
+.org b{color:var(--ink);font-weight:500}.org .plogo{border-radius:50%}
+.lnk{border:0;background:none;padding:0;color:var(--acci);cursor:pointer;font:inherit}.lnk:hover{text-decoration:underline}
+.pvw{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;animation:up2 .2s ease-out}
+.pvbar{display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid var(--line);background:var(--sub);flex-wrap:wrap}
+.pvurl{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.pvb{flex:1;overflow:auto}.pvin{max-width:1180px;margin:0 auto;padding:32px}
+@media(max-width:700px){.pvin{padding:16px}.pvurl{display:none}}
+</style>
+<style>
+.taged{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.taged input{border:0;min-height:32px;flex:1;min-width:160px;padding:4px}
+.taged input:focus-visible{outline:0}
+.tx{border:0;background:none;color:inherit;padding:0;margin-inline-start:2px;cursor:pointer;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px}.tx:hover{background:rgb(47 79 216/.15)}
+.tagrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.pdoc{width:794px;color:#141d3b;font:13px/1.6 "IBM Plex Sans Thai",sans-serif;background:#fff}
+.pdoc .p1{background:#141d3b;color:#fff;padding:32px 48px 28px}
+.pdoc .p1r{display:flex;align-items:center;gap:10px;font-size:13px;color:#c9d0ea;margin-bottom:20px}
+.pdoc .plg{width:36px;height:36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;object-fit:cover}
+.pdoc small{font-size:12px;color:#8f9ac0}
+.pdoc h1{font-size:30px;line-height:1.2;margin:4px 0 8px;color:#fff;font-weight:600}
+.pdoc .p1 p{color:#c9d0ea;margin:0}
+.pdoc .st3{display:flex;padding:20px 48px 0}
+.pdoc .st3 div{flex:1;border:1px solid #e6e8ee;border-radius:12px;padding:16px 18px;margin-right:12px}.pdoc .st3 div:last-child{margin-right:0}
+.pdoc .st3 b{display:block;font-size:28px;font-weight:600;color:#2f4fd8;line-height:1.25}
+.pdoc .st3 span{font-size:12px;color:#7d859c}
+.pdoc .bd{padding:0 48px 24px}
+.pdoc .ps h2{font-size:15px;font-weight:600;margin:18px 0 6px;padding-bottom:6px;border-bottom:2px solid #141d3b}
+.pdoc .ps p{margin:0 0 4px}
+.pdoc .tr{border:1px solid #e6e8ee;border-radius:10px;padding:10px 16px;margin:6px 0}
+.pdoc .tr b{font-size:15px;font-weight:600;display:block;margin-bottom:4px}
+.pdoc .tr span{display:inline-block;width:72px;color:#7d859c;font-size:12px}
+.pdoc .nt{color:#4b5470;font-size:13px;margin-top:8px}
+.pdoc .tgs span{display:inline-block;background:#eef1fd;color:#2a46c4;border-radius:6px;padding:0 8px;font-size:12px;margin:0 6px 6px 0}
+.pdoc .ft{padding:16px 48px;border-top:1px solid #e6e8ee;font-size:11px;color:#7d859c}
+</style>
+<style>
+#site{min-height:100vh;background:var(--bg)}
+main.site{padding:0;max-width:none}
+a.org{text-decoration:none}
+.snav{display:flex;align-items:center;gap:20px;padding:0 32px;height:64px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:30}
+.sbrand{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:600;color:var(--ink);text-decoration:none;flex:none}
+.sbrand i{width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.snav nav{display:flex;gap:2px;overflow-x:auto}
+.snav nav a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.snav nav a:hover{background:var(--hov);color:var(--ink)}.snav nav a.on{color:var(--ink);background:var(--sub)}
+.sact{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+a.btn{text-decoration:none}
+@media(max-width:900px){.snav{flex-wrap:wrap;height:auto;padding:10px 16px;gap:8px}.snav nav{order:3;width:100%}}
+.site{min-height:calc(100vh - 140px)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:72px 32px 64px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px;gap:32px}}
+.hero h1{font-size:52px;line-height:1.08;letter-spacing:-.01em}
+@media(max-width:700px){.hero h1{font-size:38px}}
+.lead{font-size:18px;color:var(--ink2);margin:16px 0 28px;max-width:540px;line-height:1.65}
+.badge{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:999px;background:var(--accs);color:var(--acci);font-size:13px;font-weight:500;margin-bottom:16px}
+.btn.lg2{min-height:48px;padding:12px 22px;font-size:16px;border-radius:12px}
+.btn.big{width:100%;min-height:52px;font-size:16px;border-radius:999px}
+.mock{border-radius:24px;background:#141d3b;padding:24px;box-shadow:0 24px 60px rgb(20 29 59/.25);position:relative}
+.mk{background:#fff;color:#141d3b;border-radius:16px;padding:20px;--line:#e6e8ee;--sub:#f6f7f9;--mute:#7d859c;--accs:#eef1fd;--acci:#2a46c4;--acc:#2f4fd8;--oks:#e8f5ef;--ok:#1a7f57}
+.mkr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e6e8ee;font-size:14px}
+.mkl{color:#8f9ac0;font-size:12px;margin-top:12px;text-align:center}
+.sec2{padding:72px 0;border-top:1px solid var(--line)}
+.sh2{text-align:center;max-width:680px;margin:0 auto 44px}.sh2 h2{font-size:32px;line-height:1.25}.sh2 p{color:var(--ink2);margin-top:8px}
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px}
+.bens.four{grid-template-columns:repeat(4,minmax(0,1fr))}.bens.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:900px){.bens,.bens.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bens,.bens.four,.bens.two{grid-template-columns:1fr}}
+.ben{text-align:center;display:grid;justify-items:center;gap:8px;align-content:start}
+.bic{width:60px;height:60px;border-radius:18px;background:var(--accs);color:var(--acci);display:grid;place-items:center;flex:none}
+.ben b{font-size:17px;font-weight:600}.ben p{font-size:14px;color:var(--ink2);max-width:300px;line-height:1.6}
+.bens.two .ben{text-align:start;justify-items:start}
+.st3w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:800px){.st3w{grid-template-columns:1fr}}
+.stc{border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:10px;position:relative}
+.stc .n{position:absolute;top:20px;right:24px;font-size:40px;font-weight:600;color:var(--line);line-height:1}
+.stc h3{font-size:18px}.stc p{color:var(--ink2);font-size:14px}
+.sp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+@media(max-width:900px){.sp2{grid-template-columns:1fr}}
+.band{background:#141d3b;color:#fff;border-radius:24px;padding:48px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font-size:28px;color:#fff}.band p{color:#c9d0ea;margin-top:6px}.band .btn{margin-inline-start:auto}
+.sfoot{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
+.dhero{background:#141d3b;color:#fff;padding:48px 0}.dhero h1{font-size:34px;color:#fff;line-height:1.2}
+.dsearch{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:8px;color:#141d3b;--bg:#fff;--line:#e6e8ee;--ink:#141d3b;--mute:#7d859c;--ink2:#4b5470;--hov:#f1f3f7}
+.dsearch input{border-color:transparent;background:#f6f7f9;color:#141d3b}
+.dsearch .btn{min-height:44px;padding:8px 24px}
+.tpk{position:relative}
+.tpb{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:#f6f7f9;color:#141d3b;cursor:pointer;max-width:320px;text-align:start}
+.tpb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpop{position:absolute;z-index:25;top:calc(100% + 8px);left:0;width:min(420px,86vw);background:#fff;border:1px solid #e6e8ee;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;box-shadow:0 12px 32px rgb(20 29 59/.18)}
+.tpop .chip{background:#fff;color:#4b5470;border-color:#e6e8ee}.tpop .chip.on{background:#141d3b;color:#fff;border-color:#141d3b}
+.dlay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding-top:24px;padding-bottom:56px;align-items:start}
+@media(max-width:900px){.dlay{grid-template-columns:1fr}.dlay .flt{position:static}}
+.flt input[type=radio]{width:16px;height:16px;min-height:0;accent-color:var(--acc)}
+.erow{display:grid;grid-template-columns:200px minmax(0,1fr) 24px;gap:20px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:inherit;background:var(--bg);transition:border-color .15s}
+.erow:hover{border-color:var(--mute)}.erow .slot{border-radius:10px}
+.erow .et{font-size:17px;font-weight:600}
+.ego{color:var(--mute)}
+@media(max-width:640px){.erow{grid-template-columns:1fr}.ego{display:none}}
+.eflt{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:8px}
+.eflt span{display:inline-flex;gap:6px;align-items:center}.eflt b{font-weight:600;color:var(--ink)}.eflt .ic{color:var(--acci)}
+.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ecard{border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s}.ecard:hover{border-color:var(--mute)}
+.ecard b{font-weight:600}
+.promo{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;background:var(--sub);align-items:center}
+@media(max-width:800px){.promo{grid-template-columns:1fr}}
+.pben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.pben{grid-template-columns:1fr}}
+.pben div{display:grid;justify-items:center;text-align:center;gap:4px}.pben .ic{color:var(--acci)}.pben b{font-size:14px;font-weight:600}.pben p{font-size:12px;color:var(--ink2)}
+.lockbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--accs);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.lockbar>.ic{color:var(--acci)}
+.blur{filter:blur(4px);user-select:none;font-size:13px;color:var(--ink2);margin-top:8px}
+.lock{text-align:center;display:grid;justify-items:center;gap:8px;border-style:dashed}.lock>.ic{color:var(--acci)}
+.auth{max-width:460px;margin:0 auto;padding:48px 16px 64px}
+.auth h1{text-align:center;font-size:30px;margin-bottom:8px}
+.center{text-align:center}.auth a,.onb a{color:var(--acci);font-weight:500}
+.swk{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 24px;color:var(--ink2)!important;font-weight:400!important;text-decoration:none}
+.swk u{color:var(--acci);font-weight:500}
+.fi{position:relative}.fi>.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.fi input{padding-left:44px;min-height:52px;border-radius:12px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);width:36px;height:36px;border-radius:8px;display:grid;place-items:center;cursor:pointer}.eye:hover{background:var(--hov)}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:4px 0}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:20px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gg{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:13px;color:#2f4fd8}
+.onb{max-width:760px;margin:0 auto;padding:40px 16px 24px}
+.onb h1{font-size:34px}
+.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.accb{display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:#c9d0ea;border-top:1px solid rgb(255 255 255/.1);margin-top:8px;padding-top:12px}
+.skipb{color:var(--acci)}
+.accb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside a.nv{text-decoration:none}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+const IC={
+home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+checkc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+circle:'<circle cx="12" cy="12" r="10"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',left:'<path d="m12 19-7-7 7-7M19 12H5"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+reply:'<path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+userp:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+pkg:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/>',
+pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7"/><circle cx="12" cy="12" r="3"/>',
+target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+map:'<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/>',
+rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+play:'<path d="m6 3 14 9-14 9z"/>',
+grad:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+sel:'<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>',
+up:'<path d="m18 15-6-6-6 6"/>',
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+};
+const I=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const T0=new Date();T0.setHours(0,0,0,0);
+const day=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return ymd(d)};
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const diff=s=>Math.round((pd(s)-T0)/864e5);
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const fd=s=>{if(!s)return '—';const d=pd(s);return d.getDate()+' '+TM[d.getMonth()]};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>Number(n||0).toLocaleString('th-TH');
+const fx=t=>'';
+const stub=s=>{const d=pd(s);return `<div class="stub"><b>${d.getDate()}</b><small>${TM[d.getMonth()]}</small></div>`};
+
+const ST=[{k:'todo',t:'ยังไม่ติดต่อ',c:'#9aa1b5'},{k:'sent',t:'ส่งแล้ว รอตอบ',c:'#e0a030'},{k:'talk',t:'กำลังคุย',c:'#2f4fd8'},{k:'deal',t:'ตกลงแล้ว',c:'#1f9d6b'},{k:'done',t:'ส่งมอบครบ',c:'#0f6b47'},{k:'lost',t:'ปฏิเสธ',c:'#d4422e'}];
+const stOf=k=>ST.find(s=>s.k===k);
+const ROLES={owner:'เจ้าของทีม',co:'ผู้ดูแลร่วม',mem:'ลูกทีม'};
+const CATS=['เครื่องดื่ม','อาหารและขนม','ชุดกีฬา','โภชนาการ','การศึกษา','การเงิน'];
+const SUPS=['สินค้า','เงินสด','ส่วนลด/คูปอง'];
+const LOCS=['กรุงเทพฯ','นนทบุรี','ชลบุรี','เชียงใหม่','ทั่วประเทศ'];
+const TAGS=['กีฬา','วิ่ง','สุขภาพ','ฟิตเนส','กลางแจ้ง','นิสิต','นักเรียน','วัยรุ่น','ดนตรี','อาหาร','การศึกษา','เทคโนโลยี','การกุศล','ชุมชน','อาชีพ','การเงิน'];
+const DELIV=['รับของจากแบรนด์ครบ','ติดโลโก้และตั้งบูธในวันงาน','ส่งรูปและรายงานผลให้แบรนด์'];
+const TPL=[{n:'Main Sponsor',ask:'เงินสด 20,000 บาท หรือสินค้ามูลค่าเท่ากัน',get:'โลโก้ใหญ่บนสื่อหลักของงาน บูธ 2 จุด โพสต์โซเชียล 2 ครั้ง'},{n:'Product Partner',ask:'สินค้าแจกผู้ร่วมงานตามจำนวนคน',get:'บูธแจกของ ชื่อบนป้ายในงาน รูปบูธ 10 รูปหลังงาน'}];
+const nd=(ev,co,o={})=>Object.assign({id:'d'+Math.random().toString(36).slice(2,9),ev,co,s:'todo',own:'',fu:'',ask:'',val:0,note:'',log:[],chk:[]},o);
+
+function seed(){
+ const T=(id,name,ini,col,o)=>Object.assign({id,name,ini,col,type:'',aff:'',affV:false,desc:'',ig:0,tt:0,aud:'',logo:'',founded:'',igh:'',tth:'',fb:'',line:'',web:'',email:'',gallery:[],tags:[],past:[],mem:[],pub:true,code:id.toUpperCase().slice(0,6),demo:true},o);
+ const E=(id,team,o)=>Object.assign({id,team,venue:'',fmt:'',goal:30000,audMode:'own',aud:'',desc:'',cover:'',contact:'',reg:'',gallery:[],age:'',interest:'',inote:'',tags:[],pub:true,sample:true},o);
+ const o={
+ session:null,accounts:[],team:null,view:'home',pid:null,ev:null,tab:'deals',co:null,deal:null,tedit:false,pv:null,pvh:[],stf:'all',qf:'all',sel:[],tgt:null,sort:{k:'s',d:1},edit:null,
+ f:{q:'',cats:[],sups:[],locs:[],ver:false,showAdded:false},
+ df:{q:'',tags:[],when:'all',att:0},sf:{q:'',tags:[]},
+ teams:[
+  T('goodevents','Good Events Team','GE','#c8432e',{type:'ทีมจัดงานวิ่งและกิจกรรมสุขภาพ',aff:'นิสิตจุฬาลงกรณ์มหาวิทยาลัย',affV:true,desc:'ทีมนิสิตที่จัดงานวิ่งสนุกสำหรับมือใหม่ ปีละ 2–3 งาน เน้นบรรยากาศเป็นกันเองและคอนเทนต์บนโซเชียล',ig:4200,tt:12800,aud:'นักวิ่งมือใหม่ อายุ 18–30 ทั้งนิสิตนักศึกษาและวัยทำงาน',founded:'2566',igh:'@goodevents.run',line:'@goodevents',email:'hello@goodevents.example',tags:['กีฬา','วิ่ง','สุขภาพ','นิสิต'],gallery:['sample:start','sample:booth','sample:group'],past:[{n:'Run for Fun 2025',p:420,s:'Sunny Drinks, FitFuel',img:'sample:start'}],mem:[{n:'มิ้นท์',r:'owner',c:'#2f4fd8'}]}),
+  T('ninja','Ninja Club','NC','#141d3b',{type:'ทีมจัดการแข่งขันเคสธุรกิจ',aff:'นิสิตนักศึกษาในกรุงเทพฯ',desc:'ทีมที่จัดการแข่งขันแก้โจทย์ธุรกิจสำหรับนิสิตนักศึกษา ปีละ 4 งาน',ig:2600,aud:'นิสิตนักศึกษาสายธุรกิจ การตลาด และวิศวกรรม',founded:'2563',igh:'@ninjaclub',line:'@ninjaclub',email:'team@ninjaclub.example',tags:['การศึกษา','อาชีพ','นิสิต'],past:[{n:'Case Challenge 2025',p:300,s:'5 บริษัท',img:'sample:group'}],mem:[{n:'นินจา',r:'owner',c:'#141d3b'}]}),
+  T('acoustic','Acoustic Friends','AF','#7a5bc4',{type:'คอมมูนิตี้ดนตรี',aff:'คอมมูนิตี้อิสระ',desc:'คอมมูนิตี้คนชอบดนตรีสด จัดเวทีเปิดให้นักดนตรีหน้าใหม่ได้เล่น',ig:8900,tt:21000,aud:'วัยรุ่นและนิสิตที่ชอบดนตรีสด',founded:'2564',igh:'@acousticfriends',line:'@acousticfriends',tags:['ดนตรี','วัยรุ่น','นิสิต'],mem:[{n:'โน้ต',r:'owner',c:'#7a5bc4'}]}),
+  T('cedt','CEDT Camp Team','CC','#2f4fd8',{type:'ทีมจัดค่ายและ open house',aff:'คณะวิศวกรรมศาสตร์ จุฬาฯ',desc:'ทีมจัดค่ายแนะแนวสายคอมพิวเตอร์สำหรับนักเรียนมัธยมปลาย',ig:2100,aud:'นักเรียน ม.ปลาย สายวิทย์-คณิต ที่สนใจคอมพิวเตอร์',tags:['การศึกษา','เทคโนโลยี','นักเรียน'],mem:[{n:'ฟ้า',r:'owner',c:'#1a7f57'}]})],
+ events:[
+  E('pub-run','goodevents',{name:'Run for Fun 2026',date:day(4),venue:'อุทยาน 100 ปี จุฬาฯ',att:600,fmt:'วิ่ง 5K และ 10K',goal:50000,audMode:'team',desc:'งานวิ่งสนุกสำหรับมือใหม่ ไม่จับเวลาจริงจัง มีโซนกิจกรรมหลังวิ่ง บูธอาหาร และดนตรีสด',cover:'sample:wide',contact:'มิ้นท์',age:'18–30',interest:'Running',inote:'รวมตัวคนชอบวิ่งและกีฬา',tags:['วิ่ง','กีฬา','สุขภาพ','กลางแจ้ง'],gallery:['sample:booth','sample:group']}),
+  E('pub-case','ninja',{name:'Case Challenge 2026',date:day(40),venue:'กรุงเทพฯ',att:300,fmt:'แข่งขันแก้โจทย์ธุรกิจ 2 วัน',desc:'การแข่งขันแก้โจทย์ธุรกิจจริงจากบริษัทพาร์ตเนอร์ ผู้เข้ารอบนำเสนอต่อคณะกรรมการจากบริษัท',cover:'sample:group',contact:'นินจา',age:'19–23',interest:'Business Case',inote:'นิสิตสายธุรกิจและการตลาด',tags:['การศึกษา','อาชีพ','นิสิต'],aud:'นิสิตนักศึกษาสายธุรกิจ การตลาด และวิศวกรรม'}),
+  E('pub-acoustic','acoustic',{name:'Campus Acoustic Night 2027',date:day(75),venue:'ลานกิจกรรม สามย่าน',att:800,fmt:'คอนเสิร์ตเปิดหมวก 1 คืน',desc:'เวทีดนตรีสดกลางแจ้ง นักดนตรีหน้าใหม่ 12 วง มีโซนอาหารและบูธแบรนด์',cover:'sample:booth',contact:'โน้ต',age:'18–25',interest:'Music',inote:'คนชอบดนตรีสด',tags:['ดนตรี','วัยรุ่น','นิสิต','อาหาร'],aud:'วัยรุ่นและนิสิตที่ชอบดนตรีสด'}),
+  E('pub-cedt','cedt',{name:'CEDT Open House 2027',date:day(45),venue:'ตึก 4 คณะวิศวฯ',att:500,fmt:'open house 1 วัน',desc:'เปิดบ้านหลักสูตรวิศวกรรมคอมพิวเตอร์และเทคโนโลยีดิจิทัล มีเวิร์กช็อปและบูธ',contact:'ฟ้า',age:'15–18',interest:'Tech',inote:'นักเรียนที่สนใจคอมพิวเตอร์',tags:['การศึกษา','เทคโนโลยี','นักเรียน'],aud:'นักเรียน ม.4–6 สายวิทย์และผู้ปกครอง'})],
+ cos:[
+  {id:'c1',name:'Sunny Drinks',ini:'SD',col:'#d98a1f',cat:'เครื่องดื่ม',sup:['สินค้า'],v:true,resp:2,wants:'คนออกกำลังกาย อายุ 18–35',gives:'เครื่องดื่มเกลือแร่ สูงสุดราว 1,000 ขวดต่องาน และบูธแจกตัวอย่าง',need:'จำนวนผู้เข้าร่วม รูปบูธจากงานก่อน และวันที่ต้องส่งของ',about:'แบรนด์เครื่องดื่มเกลือแร่ที่อยากให้คนรุ่นใหม่ได้ลองตอนออกกำลังกาย',past:[['Chula Night Run 2025','ทีมวิ่งจุฬาฯ'],['Run for Fun 2025','Good Events Team']]},
+  {id:'c2',name:'Runway Sport',ini:'RS',col:'#141d3b',cat:'ชุดกีฬา',sup:['สินค้า','เงินสด'],v:true,resp:4,wants:'นักวิ่งและสายกีฬา อายุ 18–30',gives:'เสื้อวิ่ง ของรางวัล และเงินสนับสนุนบางงาน',need:'แพ็กเกจที่ชัดเจน จำนวนคนเห็นโลโก้ และยอดผู้ติดตามโซเชียล',about:'แบรนด์ชุดกีฬาไทยสำหรับนักวิ่งสายชิล',past:[['Mahidol Mini Marathon','ทีมวิ่งมหิดล']]},
+  {id:'c3',name:'Krub Krob Foods',ini:'KK',col:'#b8487c',cat:'อาหารและขนม',sup:['สินค้า'],v:true,resp:3,wants:'นิสิตนักศึกษา วัยรุ่น',gives:'ขนมซองแจกผู้ร่วมงาน 300–1,000 ซอง',need:'กลุ่มผู้ร่วมงานและวิธีแจกของ',about:'ขนมกรุบกรอบที่อยากเข้าถึงคนรุ่นใหม่ในมหาวิทยาลัย',past:[['Freshy Day 2025','สโมสรนิสิต']]},
+  {id:'c4',name:'เลิร์นโต',ini:'LT',col:'#5c74e2',cat:'การศึกษา',sup:['เงินสด','ส่วนลด/คูปอง'],v:false,resp:7,wants:'นักเรียน ม.ปลาย และผู้ปกครอง',gives:'เงินสนับสนุนงานแนะแนว และคูปองคอร์สเรียน',need:'จำนวนนักเรียนที่มา และระดับชั้น',about:'แพลตฟอร์มคอร์สเรียนออนไลน์สำหรับเตรียมสอบ',past:[]},
+  {id:'c5',name:'FitFuel',ini:'FF',col:'#1a7f57',cat:'โภชนาการ',sup:['สินค้า'],v:true,resp:2,wants:'คนออกกำลังกาย',gives:'เวย์โปรตีนและบาร์ซองทดลอง',need:'จำนวนคน และรูปแบบกิจกรรมหลังวิ่ง',about:'อาหารเสริมโปรตีนสำหรับคนเริ่มออกกำลังกาย',past:[['Run for Fun 2025','Good Events Team']]},
+  {id:'c6',name:'Cool Mint',ini:'CM',col:'#1f8fa0',cat:'อาหารและขนม',sup:['สินค้า'],v:false,resp:6,wants:'วัยรุ่นและวัยทำงาน',gives:'ลูกอมแจกในงาน',need:'จำนวนคน',about:'ลูกอมรสมินต์',past:[]},
+  {id:'c7',name:'Bright Bank',ini:'BB',col:'#7a5bc4',cat:'การเงิน',sup:['เงินสด'],v:true,resp:10,wants:'นิสิตนักศึกษาที่เพิ่งเริ่มทำงาน',gives:'เงินสนับสนุน 10,000–50,000 บาท แลกกับบูธเปิดบัญชี',need:'จำนวนนิสิต ช่วงอายุ และพื้นที่บูธ',about:'ธนาคารที่มีแคมเปญสำหรับคนรุ่นใหม่',past:[['Chula Career Fair','ฝ่ายกิจการนิสิต']]},
+  {id:'c8',name:'Kao Hom Café',ini:'KH',col:'#8c5a33',cat:'เครื่องดื่ม',sup:['สินค้า','ส่วนลด/คูปอง'],v:false,resp:5,wants:'คนย่านสามย่าน',gives:'กาแฟแจกและคูปองส่วนลด',need:'วันเวลา และจุดตั้งบูธ',about:'ร้านกาแฟย่านสามย่าน',past:[]},
+  {id:'c9',name:'StepUp Shoes',ini:'SU',col:'#c46a24',cat:'ชุดกีฬา',sup:['ส่วนลด/คูปอง'],v:true,resp:5,wants:'นักวิ่งมือใหม่',gives:'คูปองส่วนลดรองเท้าวิ่ง',need:'ยอดผู้สมัคร',about:'ร้านรองเท้าวิ่ง',past:[]}],
+ deals:[],acts:[],
+ props:{'pub-run':{tiers:[{n:'Main Sponsor',ask:'เงินสด 20,000 บาท หรือสินค้ามูลค่าเท่ากัน',get:'โลโก้ใหญ่บนเสื้อวิ่ง บูธ 2 จุด โพสต์ IG 2 ครั้ง'},{n:'Product Partner',ask:'สินค้าแจกผู้วิ่ง 600 ชิ้น',get:'บูธแจกของ ชื่อบนป้ายจุดให้น้ำ รูปบูธ 10 รูปหลังงาน'}],note:''},
+  'pub-case':{tiers:[{n:'Case Partner',ask:'เงินสด 30,000 บาท',get:'โจทย์การแข่งขันจากบริษัท ได้พบผู้เข้ารอบ 40 คน โลโก้บนสื่อทั้งหมด'}],note:''},
+  'pub-acoustic':{tiers:[{n:'Stage Partner',ask:'เงินสด 25,000 บาท',get:'ชื่อเวที บูธ 1 จุด และโพสต์โซเชียล 3 ครั้ง'}],note:''},'pub-cedt':{tiers:[],note:''}}
+ };
+ const CT={c1:['คุณปาล์ม','ผู้จัดการแบรนด์','02-555-0141','sponsor@sunnydrinks.example','@sunnydrinks','sunnydrinks.example'],c2:['คุณนก','ฝ่ายการตลาด','02-555-0172','marketing@runwaysport.example','@runwaysport','runwaysport.example'],c3:['คุณเจ','Brand Executive','02-555-0118','brand@krubkrob.example','@krubkrob',''],c4:['คุณฝน','Partnership','02-555-0190','partner@lernto.example','','lernto.example'],c5:['คุณเบียร์','ฝ่ายการตลาด','02-555-0125','hello@fitfuel.example','@fitfuel',''],c6:['','','','contact@coolmint.example','',''],c7:['คุณต้น','Youth Segment','02-555-0166','youth@brightbank.example','','brightbank.example'],c8:['คุณมด','เจ้าของร้าน','02-555-0133','','@kaohomcafe',''],c9:['คุณบอม','ฝ่ายการตลาด','02-555-0157','mkt@stepup.example','@stepupshoes','']};
+ const CTAG={c1:[['กีฬา','วิ่ง','สุขภาพ','กลางแจ้ง'],'กรุงเทพฯ'],c2:[['กีฬา','วิ่ง','ฟิตเนส'],'กรุงเทพฯ'],c3:[['นิสิต','วัยรุ่น','ดนตรี','อาหาร'],'นนทบุรี'],c4:[['การศึกษา','นักเรียน','เทคโนโลยี'],'ทั่วประเทศ'],c5:[['กีฬา','สุขภาพ','ฟิตเนส'],'กรุงเทพฯ'],c6:[['วัยรุ่น','ดนตรี'],'ชลบุรี'],c7:[['นิสิต','อาชีพ','การเงิน'],'ทั่วประเทศ'],c8:[['ชุมชน','อาหาร','นิสิต'],'กรุงเทพฯ'],c9:[['วิ่ง','กีฬา'],'เชียงใหม่']};
+ o.cos.forEach(c=>{const x=CT[c.id];Object.assign(c,{cname:x[0],crole:x[1],phone:x[2],email:x[3],line:x[4],web:x[5],tags:CTAG[c.id][0],loc:CTAG[c.id][1],demo:true})});
+ return o;
+}
+function demoTeam(){const tid='t'+Date.now().toString(36);S.teams.push({id:tid,name:'ทีมทดลอง',ini:'ทท',col:'#2f4fd8',type:'ทีมจัดงาน',aff:'',affV:false,desc:'',ig:0,tt:0,aud:'',logo:'',founded:String(new Date().getFullYear()+543),igh:'',tth:'',fb:'',line:'',web:'',email:'',gallery:[],tags:['วิ่ง','กีฬา','สุขภาพ'],past:[],mem:[{n:'ฉัน',r:'owner',c:'#2f4fd8',email:S.session}],pub:false,code:code6()});addSample(tid,'ฉัน');S.team=tid}
+function addSample(tid,nick){
+ const id='e'+Date.now().toString(36),t=S.teams.find(x=>x.id===tid);
+ S.events.push({id,team:tid,name:'Run for Fun (ตัวอย่าง)',date:day(21),venue:'สวนสาธารณะใกล้มหาวิทยาลัย',att:600,fmt:'วิ่ง 5K',goal:50000,audMode:'own',aud:'นักวิ่งมือใหม่ อายุ 18–30',desc:'อีเว้นท์ตัวอย่างให้ลองใช้ระบบ ลบได้ทุกเมื่อ',cover:'sample:wide',contact:nick,reg:'',gallery:[],age:'18–30',interest:'Running',inote:'คนชอบวิ่งและกีฬา',tags:['วิ่ง','กีฬา','สุขภาพ'],pub:false,sample:true});
+ S.props[id]={tiers:JSON.parse(JSON.stringify(TPL)),note:''};
+ const D=(c,o)=>S.deals.push(nd(id,c,o));
+ D('c1',{s:'deal',own:nick,ask:'เครื่องดื่ม 600 ขวด',val:30000,chk:[true,false,false],log:[{d:day(-1),t:'โทรคุย ตกลงแพ็กเกจ Product Partner'}]});
+ D('c2',{s:'talk',own:nick,fu:day(0),ask:'เสื้อวิ่ง 50 ตัว',log:[{d:day(-2),t:'ขอยอดผู้ติดตามและรูปงานเพิ่ม'}]});
+ D('c3',{s:'sent',own:nick,fu:day(-1),ask:'ขนม 600 ซอง',log:[{d:day(-4),t:'ส่งอีเมลพร้อมข้อเสนอ'}]});
+ D('c5',{});D('c9',{s:'lost',own:nick,note:'งบปีนี้หมดแล้ว'});
+ S.acts.unshift({d:day(0),ev:id,t:'สร้างอีเว้นท์ตัวอย่าง'});
+ return id;
+}
+
+const KEY='meespon-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.teams||!S.accounts)S=seed();
+let warned=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned&&String(S.teams.map(t=>t.gallery).join('')).length>1e5){warned=true;setTimeout(()=>toast('เบราว์เซอร์เก็บรูปเพิ่มไม่ได้แล้ว รูปใหม่จะหายเมื่อรีเฟรช'),50)}}};
+
+const team=()=>S.teams.find(t=>t.id===S.team);
+const teamOf=e=>S.teams.find(t=>t.id===e.team);
+const evs=()=>S.events.filter(e=>e.team===S.team).sort((a,b)=>a.date<b.date?-1:1);
+const ev=()=>S.events.find(e=>e.id===S.ev);
+const evById=id=>S.events.find(e=>e.id===id);
+const co=id=>S.cos.find(c=>c.id===id);
+const dl=id=>S.deals.find(d=>d.id===id);
+const dealsOf=eid=>S.deals.filter(d=>d.ev===eid);
+const audOf=e=>e.audMode==='team'?teamOf(e).aud:e.aud;
+const cf=(d,k)=>(d[k]!==undefined&&d[k]!=='')?d[k]:(co(d.co)[k]||'');
+const won=d=>d.s==='deal'||d.s==='done';
+const got=eid=>dealsOf(eid).filter(won).reduce((a,d)=>a+Number(d.val||0),0);
+const open=d=>!['done','lost','deal'].includes(d.s);
+const logo=(c,sz)=>`<div class="lg" style="background:${c.col}${sz?`;width:${sz}px;height:${sz}px;border-radius:${Math.round(sz/4)}px;font-size:${Math.round(sz/3)}px`:''}">${esc(c.ini)}</div>`;
+const stTag=k=>{const s=stOf(k);return `<span class="stp st-${k}"><span class="dot" style="background:currentColor"></span>${s.t}</span>`};
+const upcoming=()=>evs().filter(e=>diff(e.date)>=0);
+const tgtEv=()=>{const u=evs();return u.find(e=>e.id===S.tgt)||u.find(e=>e.id===S.ev)||upcoming()[0]||u[0]};
+
+let undoFn=null;
+function toast(t,undo){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(t)}</span>`;if(undo){undoFn=undo;d.innerHTML+=`<button data-a="undo">เลิกทำ</button>`}document.body.append(d);setTimeout(()=>d.remove(),4000)}
+function act(eid,t){S.acts.unshift({d:day(0),ev:eid,t})}
+function copyText(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกเองได้'))}catch(e){toast('คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกเองได้')}}
+const snap=()=>JSON.stringify(S);
+
+/* ----- readiness ----- */
+function checks(e){
+ const t=teamOf(e),p=S.props[e.id]||(S.props[e.id]={tiers:[],note:''});
+ return[[!!t.desc,'คำอธิบายทีม','team'],[t.past.length>0,'ผลงานที่ผ่านมา','team'],[(t.ig+t.tt)>0,'ยอดผู้ติดตามโซเชียล','team'],
+  [!!e.date,'วันที่จัดงาน','info'],[!!e.venue,'สถานที่จัดงาน','info'],[e.att>0,'จำนวนผู้ร่วมงาน','info'],[!!audOf(e),'กลุ่มผู้ร่วมงาน','info'],
+  [p.tiers.length>0,'แพ็กเกจอย่างน้อย 1 แพ็กเกจ','prop'],[p.tiers.length>0&&p.tiers.every(x=>x.get),'สิ่งที่แบรนด์จะได้ในทุกแพ็กเกจ','prop']];
+}
+const pct=e=>{const c=checks(e);return Math.round(c.filter(x=>x[0]).length/c.length*100)};
+function health(e){
+ const d=diff(e.date),g=got(e.id)/(e.goal||1),todo=dealsOf(e.id).filter(x=>x.s==='todo').length;
+ if(d<0)return['','จบแล้ว'];
+ if(d<=14&&g<.7)return['bad','เสี่ยง: ใกล้งานแต่ยังไม่ถึงเป้า'];
+ if(pct(e)<80)return['warn','ข้อเสนอยังไม่พร้อม'];
+ if(todo>0&&d<=30)return['warn',`ยังไม่ได้ติดต่อ ${todo} บริษัท`];
+ return['ok','ตามแผน'];
+}
+
+/* ----- queue ----- */
+function queue(){
+ const out=[];
+ for(const e of evs())for(const d of dealsOf(e.id)){
+  const c=co(d.co),ph=cf(d,'phone');
+  const fb=[['openDeal','ติดต่อ','pri'],['followed','ตามแล้ว','sec']];
+  if(d.fu&&open(d)&&diff(d.fu)<0)out.push({o:1,d,e,ic:'alert',tone:'bad',t:`ตาม ${c.name}`,s:`เลยกำหนด ${-diff(d.fu)} วัน · ${ph||'ยังไม่มีเบอร์'} · ${e.name}`,b:fb});
+  else if(d.fu&&open(d)&&diff(d.fu)===0)out.push({o:2,d,e,ic:d.s==='talk'?'msg':'clock',tone:'warn',t:d.s==='talk'?`คุยต่อกับ ${c.name}`:`ตาม ${c.name}`,s:`ครบกำหนดวันนี้ · ${ph||'ยังไม่มีเบอร์'} · ${e.name}`,b:fb});
+  if(d.s==='deal'&&diff(e.date)<=7&&diff(e.date)>=0&&(d.chk||[]).filter(Boolean).length<DELIV.length)out.push({o:3,d,e,ic:'pkg',tone:'acc',t:`ส่งมอบให้ ${c.name}`,s:`เหลือ ${DELIV.length-(d.chk||[]).filter(Boolean).length} รายการ · งานในอีก ${diff(e.date)} วัน`,b:[['openDeal','เช็กรายการ','sec']]});
+  if(d.s==='todo'&&d.own===ME)out.push({o:4,d,e,ic:'phone',tone:'acc',t:`ติดต่อ ${c.name}`,s:`${ph||'ยังไม่มีเบอร์'} · มอบหมายให้คุณ · ${e.name}`,b:[['openDeal','ติดต่อ','pri']]});
+  if(d.s==='todo'&&!d.own)out.push({o:5,d,e,ic:'user',tone:'',t:`${c.name} ยังไม่มีคนดูแล`,s:e.name,b:[['claim','รับเอง','sec']]});
+ }
+ return out.sort((a,b)=>a.o-b.o);
+}
+
+const mine=q=>q.filter(x=>x.d.own===ME||!x.d.own);
+
+/* ----- sidebar ----- */
+function side(){
+ const t=team(),me=t.mem.find(m=>m.email===S.session);
+ $('#sw').innerHTML=`<button class="swb" data-a="swOpen" aria-haspopup="true"><span class="ta" style="background:${t.col}">${esc(t.ini)}</span><b>${esc(t.name)}<br><small class="muted" style="font-weight:400">${ROLES[me?.r]||''}</small></b>${I('sel',16)}</button>`+(S.swo?`<div class="swm">${myTeams().map(x=>`<button class="nv" data-a="swTeam" data-id="${x.id}"><span class="ta" style="background:${x.col}">${esc(x.ini)}</span>${esc(x.name)}${x.id===S.team?`<small>${I('check',16)}</small>`:''}</button>`).join('')}<a class="nv" href="#onboard">${I('plus')}สร้างหรือเข้าร่วมทีม</a></div>`:'');
+ const nv=(v,ic,l,n)=>`<button class="nv ${S.view===v?'on':''}" data-a="go" data-v="${v}">${I(ic)}${l}${n?`<small>${n}</small>`:''}</button>`;
+ const q=queue().length;
+ $('#navTeam').innerHTML=nv('overview','home','ภาพรวมทีม',q||'')+nv('search','search','ค้นหาบริษัท')+nv('team','users','โปรไฟล์ทีม');
+ $('#navEv').innerHTML=evs().map(e=>`<button class="nv ${S.view==='event'&&S.ev===e.id?'on':''}" data-a="openEv" data-id="${e.id}">${I('cal')}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.name)}</span><small>${diff(e.date)>=0?diff(e.date)+' วัน':'จบ'}</small></button>`).join('')+`<button class="nv" data-a="newEv">${I('plus')}สร้างอีเว้นท์</button>`;
+ $('#acc').innerHTML=`<a class="nv" href="#home">${I('globe')}หน้าเว็บ Meespon</a><a class="nv" href="#events">${I('search')}Event Discover</a><div class="accb"><div class="av" style="background:#2f4fd8;width:28px;height:28px;font-size:12px">${esc((ME||'?')[0])}</div><span>${acct()&&acct().guest?'โหมดทดลอง · <a href="#signup" style="color:#fff">สมัครจริง</a>':esc(S.session||'')}</span><button class="ib2" data-a="logout" aria-label="ออกจากระบบ" title="ออกจากระบบ" style="color:#c9d0ea">${I('left',16)}</button></div>`;
+ $('#meBox').innerHTML=`<div class="av" style="background:#2f4fd8">${esc((ME||'?')[0])}</div><span>${esc(ME)}</span>`;
+ $('#bellN').textContent=q;$('#bellN').style.display=q?'':'none';
+ const L={overview:'ภาพรวมทีม',search:'ค้นหาบริษัท',team:'โปรไฟล์ทีม',journey:'Journey และจำนวนคลิก'},sep=I('right',14);
+ let c=`<span>${esc(t.name)}</span>${sep}`;
+ if(S.view==='event'){const e=ev();c+=`<button data-a="openEv" data-id="${e.id}">${esc(e.name)}</button>${sep}<b>${{deals:'ดีลสปอนเซอร์',prop:'ข้อเสนอ',info:'โปรไฟล์อีเว้นท์'}[S.tab]}</b>`}
+ else if(S.view==='company')c+=`<button data-a="go" data-v="search">ค้นหาบริษัท</button>${sep}<b>${esc(co(S.co).name)}</b>`;
+ else c+=`<b>${L[S.view]}</b>`;
+ $('#crumb').innerHTML=c;
+}
+
+/* ----- overview ----- */
+function vOverview(){
+ const t=team(),es=evs(),all=queue(),q=S.qf==='me'?mine(all):all;
+ const tone={acc:['var(--accs)','var(--acci)'],bad:['var(--bads)','var(--bad)'],warn:['var(--warns)','var(--warn)'],'':['var(--sub)','var(--mute)']};
+ const tds=es.flatMap(e=>dealsOf(e.id));
+ const sent=tds.filter(d=>d.s!=='todo').length,w=tds.filter(won).length,rate=sent?Math.round(w/sent*100):0;
+ const back=S.cos.filter(c=>c.past.some(p=>p[1]===t.name)||S.deals.some(d=>d.co===c.id&&d.s==='done'&&evById(d.ev).team===t.id));
+ const pc=[[!!t.desc,'คำอธิบายทีม'],[t.past.length>0,'ผลงานที่ผ่านมา'],[(t.ig+t.tt)>0,'ยอดผู้ติดตาม'],[!!t.aud,'กลุ่มผู้ร่วมงานปกติ']].filter(x=>!x[0]);
+ const now=new Date();
+ return `<div class="ph"><div><h1>ภาพรวมทีม</h1><p>${now.getDate()} ${TM[now.getMonth()]} ${now.getFullYear()+543} · ${es.length} อีเว้นท์ · ${t.mem.length} สมาชิก</p></div><button class="btn pri sp" data-a="newEv">${I('plus')}สร้างอีเว้นท์</button></div>
+ ${fx('หน้านี้ตอบคำถามเดียว "วันนี้ทีมต้องทำอะไร งานไหนเสี่ยง" ทุกแถวมีเบอร์ให้เห็นเลย โทรเสร็จกด "ตามแล้ว" หรือ "รับเอง" ครั้งเดียวจบ')}
+ <div class="queue"><div class="qh"><h2>ต้องทำวันนี้</h2><span class="muted s13">${q.length} รายการ</span><div class="seg sp" role="tablist"><button class="${S.qf==='all'?'on':''}" data-a="qf" data-v="all">ทั้งทีม ${all.length}</button><button class="${S.qf==='me'?'on':''}" data-a="qf" data-v="me">ของฉัน ${mine(all).length}</button></div></div>
+ ${q.map(x=>`<div class="qi"><div class="qic" style="background:${tone[x.tone][0]};color:${tone[x.tone][1]}">${I(x.ic)}</div><div><b>${esc(x.t)}</b><p>${esc(x.s)}${x.d.own?` · ดูแลโดย ${esc(x.d.own)}`:''}</p></div><div class="acts">${x.b.map(([a,l,c])=>`<button class="btn sm ${c}" data-a="${a}" data-id="${x.d.id}">${l}</button>`).join('')}</div></div>`).join('')||`<div class="qi"><div class="qic" style="background:var(--oks);color:var(--ok)">${I('checkc')}</div><div><b>เคลียร์หมดแล้ว</b><p>ไม่มีอะไรค้างวันนี้</p></div></div>`}
+ </div>
+ <div class="shd"><h2>อีเว้นท์</h2><p>เรียงตามวันที่ใกล้ที่สุด ป้ายบอกว่างานไหนต้องรีบ</p></div>
+ <div class="evg">${es.map(e=>{const g=got(e.id),p=Math.min(100,Math.round(g/(e.goal||1)*100)),ds=dealsOf(e.id),[h,hl]=health(e);return `<div class="evc" data-a="openEv" data-id="${e.id}" role="button" tabindex="0"><div class="row" style="gap:12px;flex-wrap:nowrap">${stub(e.date)}<div style="flex:1"><h3>${esc(e.name)}</h3><p class="s13 muted">${diff(e.date)>=0?'อีก '+diff(e.date)+' วัน':'จบแล้ว'} · ${ds.length} บริษัท</p></div></div>
+  <div><div class="row s13" style="margin-bottom:6px"><span>${baht(g)} <span class="muted">/ ${baht(e.goal)} บาท</span></span><span class="sp muted">${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>
+  <div class="row"><span class="pill ${h}"><span class="dot" style="background:currentColor"></span>${hl}</span><button class="btn sm sec sp" data-a="findFor" data-id="${e.id}">${I('search',14)}หาบริษัท</button></div></div>`}).join('')}</div>
+ <div class="split" style="margin-top:36px">
+  <div class="card"><div class="row" style="margin-bottom:8px"><h2>ใครถืองานอะไร</h2></div><p class="s13 muted" style="margin-bottom:8px">ดีลที่ยังเปิดอยู่ของแต่ละคน</p>
+  ${(()=>{const mx=Math.max(1,...t.mem.map(m=>tds.filter(d=>d.own===m.n&&d.s!=='done'&&d.s!=='lost').length));return t.mem.map(m=>{const n=tds.filter(d=>d.own===m.n&&d.s!=='done'&&d.s!=='lost').length,due=tds.filter(d=>d.own===m.n&&d.fu&&diff(d.fu)<=0&&open(d)).length;return `<div class="wl"><div class="av" style="background:${m.c}">${esc(m.n[0])}</div><div><div class="row s14"><span>${esc(m.n)}${m.n===ME?' <span class="muted">(คุณ)</span>':''}</span><span class="sp muted s13">${n} ดีล${due?` · <span class="due">ตามวันนี้ ${due}</span>`:''}</span></div><div class="bar"><i style="width:${n/mx*100}%"></i></div></div></div>`}).join('')})()}
+  ${tds.filter(d=>!d.own&&open(d)).length?`<p class="s13" style="margin-top:8px;color:var(--warn)">ยังไม่มีคนดูแล ${tds.filter(d=>!d.own&&open(d)).length} ดีล</p>`:''}</div>
+  <div class="card"><h2>สปอนเซอร์ของทีม</h2><p class="s13 muted" style="margin-bottom:16px">ความสัมพันธ์ผูกกับทีม รุ่นน้องรับต่อได้</p>
+   <div class="row" style="gap:32px;margin-bottom:16px"><div class="stat"><p>อัตราปิดดีล</p><div class="n">${rate}%</div><p>${w} จาก ${sent} ที่ติดต่อ</p></div></div>
+   <p class="s13" style="font-weight:500;margin-bottom:4px">เคยสนับสนุนทีม ชวนกลับมาง่ายกว่าหาใหม่</p>
+   ${back.map(c=>{const T=upcoming().find(e=>!S.deals.some(d=>d.ev===e.id&&d.co===c.id));return `<div class="wl">${logo(c,32)}<div class="s14">${esc(c.name)}</div>${T?`<button class="btn sm sec" data-a="reinvite" data-id="${c.id}" data-e="${T.id}">${I('repeat',14)}ชวนเข้า ${esc(T.name)}</button>`:`<span class="pill ok">${I('check',14)}อยู่ในทุกงานแล้ว</span>`}</div>`}).join('')||'<p class="s13 muted">ยังไม่มี</p>'}
+  </div>
+ </div>
+ ${pc.length?`<div class="fix" style="background:var(--sub);border-color:var(--line)">${I('alert',16)}<span>โปรไฟล์ทีมยังขาด ${pc.map(x=>x[1]).join(', ')} ข้อเสนอทุกฉบับจะขาดส่วนนี้ <button class="btn txt sm" data-a="go" data-v="team">เติมเลย</button></span></div>`:''}`;
+}
+
+/* ----- event ----- */
+function vEvent(){
+ const e=ev(),[h,hl]=health(e),ds=dealsOf(e.id);
+ const tabs=[['deals','brief','ดีลสปอนเซอร์',ds.length],['prop','file','ข้อเสนอ',pct(e)+'%'],['info','image','โปรไฟล์อีเว้นท์','']];
+ return `<div class="ehead">${stub(e.date)}<div style="flex:1"><div class="row" style="gap:8px"><h1>${esc(e.name)}</h1><span class="pill ${h}">${hl}</span></div>
+ <div class="meta"><span>${I('pin',14)}${esc(e.venue||'ยังไม่ระบุสถานที่')}</span><span>${I('users',14)}${baht(e.att)} คน</span><span>${I('tag',14)}${esc(e.fmt||'—')}</span><button class="lnk" data-a="go" data-v="team">จัดโดย ${esc(teamOf(e).name)}</button></div></div>
+ <button class="btn pri" data-a="findFor" data-id="${e.id}">${I('search',16)}หาบริษัทเพิ่ม</button></div>
+ ${e.sample?`<div class="lockbar" style="margin-top:16px">${I('bulb',18)}<span>นี่คืออีเว้นท์ตัวอย่างให้ลองกดดู ข้อมูลบริษัทเป็นข้อมูลสมมติ ลบได้เมื่อพร้อมสร้างงานจริง</span><button class="btn sec sm sp" data-a="delEv">${I('trash',14)}ลบอีเว้นท์ตัวอย่าง</button></div>`:''}
+ <div class="tabs" role="tablist">${tabs.map(([k,ic,l,n])=>`<button role="tab" class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${I(ic,16)}${l}${n!==''?`<em>${n}</em>`:''}</button>`).join('')}</div>
+ ${S.tab==='deals'?tDeals(e):S.tab==='prop'?tProp(e):tInfo(e)}`;
+}
+const nextLbl=d=>({todo:['phone','ติดต่อ'],sent:['clock','ตาม'],talk:['msg','อัปเดต'],deal:['pkg','ส่งมอบ'],done:['eye','ดูสรุป'],lost:['eye','ดูเหตุผล']}[d.s]);
+
+function tDeals(e){
+ const ds=dealsOf(e.id),g=got(e.id),left=Math.max(0,e.goal-g),dd=diff(e.date);
+ const pot=ds.filter(d=>d.s==='talk').length,due=ds.filter(d=>d.fu&&open(d)&&diff(d.fu)<=0).length;
+ const SK={name:d=>co(d.co).name.toLowerCase(),ask:d=>d.ask||'￿',s:d=>ST.findIndex(x=>x.k===d.s),own:d=>d.own||'￿',phone:d=>cf(d,'phone')||'￿',email:d=>cf(d,'email')||'￿',fu:d=>d.fu||'9999',note:d=>d.note||'￿'};
+ const list=(S.stf==='all'?ds:ds.filter(d=>d.s===S.stf)).slice().sort((a,b)=>{const x=SK[S.sort.k](a),y=SK[S.sort.k](b);return (x<y?-1:x>y?1:0)*S.sort.d});
+ const mem=teamOf(e).mem,wonD=ds.filter(won).sort((a,b)=>b.val-a.val),TE=S.tedit;
+ const cp=(v,l)=>v?`<span class="cpy">${esc(v)}<button class="ib2" data-a="copy" data-v="${esc(v)}" aria-label="คัดลอก${l}">${I('copy',14)}</button></span>`:'<span class="muted">—</span>';
+ const cols=[['name','บริษัท'],['ask','สิ่งที่ขอ'],['s','สถานะ'],['own','ผู้รับผิดชอบ'],['phone','เบอร์โทร'],['email','อีเมล'],['fu','ติดตาม'],['note','Note']];
+ return `<div class="kp"><div class="goal"><p class="muted s13">ได้แล้ว รวมมูลค่าสินค้า</p><div class="row" style="align-items:baseline;gap:8px"><span class="big">${baht(g)}</span><span class="muted">/ ${baht(e.goal)} บาท</span></div>
+  <div class="gbar">${wonD.map(d=>`<span style="flex:${d.val}" title="${esc(co(d.co).name)} ${baht(d.val)}">${esc(co(d.co).name)}</span>`).join('')}${pot?`<span class="pot" style="flex:${Math.min(left,e.goal*.15)||1}">กำลังคุย ${pot}</span>`:''}<span style="flex:${Math.max(0,left-(pot?Math.min(left,e.goal*.15):0))};background:transparent"></span></div>
+  <div class="glg"><span><i style="background:var(--acc)"></i>ตกลงแล้ว ${wonD.length} บริษัท</span>${pot?`<span><i style="background:var(--accs);border:1px solid var(--acc)"></i>กำลังคุย ${pot}</span>`:''}<span><i style="background:var(--sub)"></i>ยังขาด ${baht(left)} บาท</span></div></div>
+  <div class="kst"><div class="card stat"><p>ต้องติดตามวันนี้</p><div class="n" style="${due?'color:var(--bad)':''}">${due}</div><p>บริษัท</p></div><div class="card stat"><p>ถึงวันงาน</p><div class="n">${dd>=0?dd:'–'}</div><p>วัน · ${fd(e.date)}</p></div></div></div>
+ <div class="shd"><h2>บริษัทในงานนี้</h2><p>${ds.length} บริษัท · ตกลงแล้ว ${wonD.length}</p><div class="row sp" style="gap:8px"><button class="btn ${TE?'pri':'sec'} sm" data-a="tedit">${I(TE?'check':'pen',14)}${TE?'เสร็จสิ้น':'แก้ไข'}</button><button class="btn pri sm" data-a="addManual">${I('plus',14)}เพิ่มเอง</button></div></div>
+ <div class="chips" style="margin-bottom:8px"><button class="chip ${S.stf==='all'?'on':''}" data-a="stf" data-v="all">ทั้งหมด <em>${ds.length}</em></button>${ST.map(s=>`<button class="chip ${S.stf===s.k?'on':''}" data-a="stf" data-v="${s.k}"><span class="dot" style="background:${s.c}"></span>${s.t} <em>${ds.filter(d=>d.s===s.k).length}</em></button>`).join('')}</div>
+ ${fx('"จากหน้านี้ไปติดต่อยังไง" → ตารางมีเบอร์และอีเมลของผู้ดูแลสปอนเซอร์ กดไอคอนคัดลอกแล้วโทรหรือส่งอีเมลเอง จากนั้นกดแถวของบริษัทเพื่อเปิดแผงดีลและบันทึก ระบบตั้งวันตามให้ · ปุ่มดินสอ "แก้ไข" เปลี่ยนตารางให้พิมพ์ได้ทุกช่อง')}
+ ${fx('กดหัวคอลัมน์เพื่อเรียง กดซ้ำสลับลำดับ · สีสถานะ: ปฏิเสธแดง ตกลงเขียว ส่งมอบครบเขียวเข้ม รอตอบส้ม กำลังคุยน้ำเงิน')}
+ <div class="tw"><table class="stack dt ${TE?'ed':''}"><thead><tr>${cols.map(([k,l])=>`<th><button class="thb ${S.sort.k===k?'on':''}" data-a="sort" data-v="${k}" aria-label="เรียงตาม${l}">${l}${I(S.sort.k===k?(S.sort.d>0?'down':'up'):'sel',14)}</button></th>`).join('')}</tr></thead><tbody>
+ ${list.map(d=>{const c=co(d.co),du=d.fu&&open(d)&&diff(d.fu)<=0,ph=cf(d,'phone'),em=cf(d,'email');return `<tr class="rowc" data-a="openDeal" data-id="${d.id}">
+  <td><div class="cn">${logo(c)}<div><button data-a="openDeal" data-id="${d.id}">${esc(c.name)}</button><br><span class="s13 muted">${esc(cf(d,'cname')||c.cat)}</span></div></div></td>
+  <td class="s13">${TE?inp(`dl.${d.id}.ask`,d.ask,{ph:'สิ่งที่ขอ'}):esc(d.ask)||'<span class="muted">ยังไม่ระบุ</span>'}</td>
+  <td><select class="stsel st-${d.s}" data-dd="s" data-id="${d.id}" aria-label="สถานะ">${ST.map(s=>`<option value="${s.k}" ${d.s===s.k?'selected':''}>${s.t}</option>`).join('')}</select></td>
+  <td><select data-dd="own" data-id="${d.id}" aria-label="ผู้รับผิดชอบ"><option value="">+ มอบหมาย</option>${mem.map(m=>`<option ${d.own===m.n?'selected':''}>${esc(m.n)}</option>`).join('')}</select></td>
+  <td class="s13">${TE?inp(`dl.${d.id}.phone`,ph,{ph:'เบอร์โทร'}):cp(ph,'เบอร์')}</td>
+  <td class="s13">${TE?inp(`dl.${d.id}.email`,em,{ph:'อีเมล'}):cp(em,'อีเมล')}</td>
+  <td class="${du?'due':''} s13" style="white-space:nowrap">${d.fu?(du?(diff(d.fu)<0?'เลย '+(-diff(d.fu))+' วัน':'วันนี้'):fd(d.fu)):'—'}</td>
+  <td class="s13">${TE?inp(`dl.${d.id}.note`,d.note,{ph:'โน้ต'}):`<span class="note" title="${esc(d.note)}">${esc(d.note)||'<span class="muted">—</span>'}</span>`}</td>
+</tr>`}).join('')||`<tr><td colspan="8" class="muted">ไม่มีบริษัทในสถานะนี้</td></tr>`}
+ </tbody></table></div>
+ <div class="shd"><h2>ความเคลื่อนไหวล่าสุด</h2></div>
+ <div class="tl">${S.acts.filter(a=>a.ev===e.id).slice(0,5).map(a=>`<div><span>${fd(a.d)}</span>${esc(a.t)}</div>`).join('')||'<p class="muted">ยังไม่มี</p>'}</div>`;
+}
+
+function paper(e){
+ const t=teamOf(e),p=S.props[e.id];const m='<span class="miss">ยังไม่กรอก</span>';
+ return `<div class="paper"><div class="hd">${logoBox(t,null,40)}<div><p style="font-size:12px;color:#7d859c;margin:0">ข้อเสนอการสนับสนุน</p><h2>${esc(e.name)}</h2></div></div>
+ <div class="fig"><div><b>${esc(e.age||'—')}</b><small>อายุผู้ร่วมงาน (ปี)</small></div><div><b>${baht(e.att)}</b><small>คนเข้างาน</small></div><div><b>${esc(e.interest||'—')}</b><small>${esc(e.inote||'ความสนใจหลัก')}</small></div></div><p style="color:#4b5470">${fd(e.date)} ${pd(e.date).getFullYear()+543} · ${esc(e.venue)||'สถานที่ยังไม่ระบุ'}</p>
+ <h4>ใครจัด <span class="src">${I('users',12)}จากโปรไฟล์ทีม</span></h4><p><b style="font-weight:600">${esc(t.name)}</b> · ${esc(t.aff)}${t.affV?' (ยืนยันแล้ว)':''}</p><p>${esc(t.desc)||m}</p><p style="color:#4b5470">ผลงาน: ${t.past.length?t.past.map(x=>`${esc(x.n)} ${baht(x.p)} คน`).join(' · '):m}</p>
+ <h4>งานนี้ <span class="src">${I('cal',12)}จากข้อมูลอีเว้นท์</span></h4><p>${esc(e.fmt)}</p><p>ผู้ร่วมงาน: ${esc(audOf(e))||m}</p>
+ <h4>แพ็กเกจ <span class="src">${I('pen',12)}กรอกในหน้านี้</span></h4>${p.tiers.map(x=>`<div class="tier"><b>${esc(x.n||'แพ็กเกจ')}</b><p style="margin-top:4px">ขอ: ${esc(x.ask)||m}</p><p>แบรนด์ได้: ${esc(x.get)||m}</p></div>`).join('')||`<p>${m}</p>`}
+ ${p.note?`<p style="color:#4b5470;margin-top:12px">${esc(p.note)}</p>`:''}
+ </div>`;
+}
+function missList(e){const miss=checks(e).filter(x=>!x[0]);return miss.length?miss.map(x=>`<div>${I('circle',16)}<span>${x[1]}</span>${x[2]==='prop'?'<span class="sp muted">ด้านล่าง</span>':`<button class="btn txt sm sp" data-a="${x[2]==='team'?'go':'tab'}" data-v="${x[2]==='team'?'team':'info'}">${x[2]==='team'?'โปรไฟล์ทีม':'โปรไฟล์อีเว้นท์'}</button>`}</div>`).join(''):`<div style="color:var(--ok)">${I('checkc',16)}พร้อมส่งแล้ว</div>`}
+function readyBox(e){const P=pct(e);return `<div class="ready"><div class="ring" style="--p:${P}"><b>${P}%</b></div><div><h3>ความพร้อมของข้อเสนอ</h3><p class="s13 muted">${P===100?'ส่งได้เลย':'กดเพื่อไปเติมส่วนที่ขาด'}</p></div></div><div class="ml">${missList(e)}</div>`}
+function tProp(e){
+ const p=S.props[e.id]||(S.props[e.id]={tiers:[],note:''});
+ return `${fx('ยังไม่มีระบบส่งในแอป: กด "ดาวน์โหลดข้อเสนอ" ได้ไฟล์ PDF จัดหน้าแล้ว แนบส่งเองทางอีเมลหรือ LINE จากนั้นกลับมากดบันทึกในแผงดีล · ข้อมูลทีมและงานดึงมาเอง หน้านี้กรอกแค่แพ็กเกจกับเงื่อนไข')}
+ <div class="pg2"><div><div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-a="dlProp" ${DL===false?'hidden':''}>${I('dl',14)}ดาวน์โหลดข้อเสนอ (PDF)</button><span class="s13 muted">ไฟล์ A4 พร้อมแนบอีเมล ด้านล่างคือตัวอย่าง</span></div><div id="pv">${paper(e)}</div></div>
+ <div class="grid"><div class="card" id="rdy">${readyBox(e)}</div>
+ <div class="card"><div class="row" style="margin-bottom:16px"><h2>แพ็กเกจสปอนเซอร์</h2>${p.tiers.length?`<button class="btn sec sm sp" data-a="addTier">${I('plus',14)}เพิ่ม</button>`:''}</div>
+ ${p.tiers.length?p.tiers.map((x,i)=>`<div class="te"><div class="row" style="margin-bottom:12px"><b style="font-weight:500">แพ็กเกจ ${i+1}</b><button class="btn txt sm sp" data-a="delTier" data-i="${i}" aria-label="ลบแพ็กเกจ ${i+1}">${I('trash',14)}ลบ</button></div>
+  <label class="fl"><span>ชื่อแพ็กเกจ</span><input data-f="tier.${i}.n" value="${esc(x.n)}"></label>
+  <label class="fl"><span>สิ่งที่ขอ (เงินหรือสินค้า)</span><input data-f="tier.${i}.ask" value="${esc(x.ask)}"></label>
+  <label class="fl" style="margin:0"><span>สิ่งที่แบรนด์จะได้</span><textarea data-f="tier.${i}.get">${esc(x.get)}</textarea></label></div>`).join(''):`<p class="s14 muted" style="margin-bottom:12px">ยังไม่มีแพ็กเกจ เริ่มจากแม่แบบแล้วแก้ตัวเลขทีหลังได้</p><div class="row"><button class="btn pri" data-a="useTpl">${I('file',16)}ใช้แม่แบบ 2 แพ็กเกจ</button><button class="btn sec" data-a="addTier">เริ่มจากว่าง</button></div>`}
+ <label class="fl" style="margin:16px 0 0"><span>เงื่อนไขเพิ่มเติม</span><textarea data-f="prop.note" placeholder="เช่น วันส่งของ การรายงานผลหลังงาน">${esc(p.note)}</textarea></label></div></div></div>`;
+}
+function tInfo(e){
+ const t=teamOf(e),E=S.edit==='ev',p=S.props[e.id]||{tiers:[]},c=t.mem.find(m=>m.n===e.contact)||t.mem[0];
+ return `${profBar('ev',E,canEdit(t),e.id)}<div class="row" style="margin:-4px 0 12px"><label class="chk s14"><input type="checkbox" data-pube ${e.pub!==false&&t.pub!==false?'checked':''} ${t.pub===false||!canEdit(t)?'disabled':''}>แสดงอีเว้นท์นี้ใน Event Discover${t.pub===false?' (ทีมปิดการแสดงอยู่)':''}</label>${e.pub!==false&&t.pub!==false?`<a class="btn txt sm" href="#e-${e.id}">${I('globe',14)}ดูหน้าสาธารณะ</a>`:''}${canEdit(t)?`<button class="btn txt sm sp" data-a="delEv" style="color:var(--bad)">${I('trash',14)}ลบอีเว้นท์</button>`:''}</div>
+ ${fx('ตัวเลขหลัก 3 ตัว (อายุ จำนวนคน ความสนใจ) ใหญ่ชัด แก้ได้ในโหมดแก้ไข · ปุ่ม "พรีวิว" แสดงหน้าแบบที่คนอื่นเห็น · "จัดโดย" กดไปดูทีมได้')}
+ ${fx('โปรไฟล์อีเว้นท์แยกจากโปรไฟล์ทีม: หน้านี้มีแค่เรื่องของงานนี้ (วันที่ สถานที่ คน แพ็กเกจ รูป) ส่วนตัวตนทีมเชื่อมไปที่การ์ด "จัดโดย" ด้านขวา · ใส่รูปปกและรูปงานได้')}
+ <div class="cover">${imgSlot(e.cover,'ev.cover','16/5')}</div>
+ <div class="row" style="margin-top:16px">${orgChip(t,false)}</div>
+ ${bigstats(e,E)}
+ <div class="tagrow"><span class="s13 muted">งานนี้เกี่ยวกับ</span>${E?'':tagView(e.tags)}${E?'':`<button class="btn txt sm" data-a="editT" data-v="ev">${I('pen',14)}แก้แท็ก</button>`}</div>
+ ${E?`<div class="card" style="margin:8px 0 16px">${tagEd('ev',e.tags||[])}<p class="s13 muted" style="margin-top:8px">แท็กใช้แนะนำบริษัทในหน้าค้นหา</p></div>`:''}
+ <div class="prof"><div>
+  <section style="padding-top:0"><h2>เกี่ยวกับงาน</h2>${E?`<label class="fl"><span>ชื่องาน</span>${inp('ev.name',e.name,{ph:'ชื่องาน'})}</label>${ta('ev.desc',e.desc||'','งานนี้คืออะไร ทำไมคนถึงมา')}`:`<p class="lead">${esc(e.desc)||'<span class="muted">ยังไม่มีคำอธิบาย กด "แก้ไขโปรไฟล์" เพื่อเพิ่ม</span>'}</p>`}</section>
+  <section><h2>ใครจะมางานนี้</h2>
+   <div class="seg" style="margin-bottom:12px"><button class="${e.audMode==='team'?'on':''}" data-a="aud" data-v="team">ใช้ของทีม</button><button class="${e.audMode==='own'?'on':''}" data-a="aud" data-v="own">งานนี้ต่างจากปกติ</button></div>
+   ${e.audMode==='team'?`<div class="ro"><span style="flex:1">${esc(t.aud)||'ยังไม่ระบุในโปรไฟล์ทีม'}</span><span class="src">${I('users',12)}จากโปรไฟล์ทีม</span></div>`:ta('ev.aud',e.aud,'เช่น งานนี้มีนักเรียน ม.ปลาย มาด้วย')}
+</section>
+  <section><div class="row" style="margin-bottom:12px"><h2>แพ็กเกจสปอนเซอร์</h2><button class="btn txt sm sp" data-a="tab" data-v="prop">${I('pen',14)}แก้ในแท็บข้อเสนอ</button></div>
+   ${p.tiers.length?`<div class="pcards">${p.tiers.map(x=>`<div class="pc"><div class="pcb"><b>${esc(x.n||'แพ็กเกจ')}</b><p class="s14" style="margin-top:6px">${esc(x.get)}</p><p class="s13 muted" style="margin-top:8px">ขอ: ${esc(x.ask)}</p></div></div>`).join('')}</div>`:'<p class="muted">ยังไม่มีแพ็กเกจ</p>'}</section>
+  <section><h2>รูปจากงาน</h2>${gallery(e.gallery,'ev.gallery')}</section>
+ </div>
+ <div class="pside">
+  <div class="card"><div class="psc">${stub(e.date)}<b>${esc(e.name)}</b></div><div class="facts">
+   ${fact('วันที่',E?inp('ev.date',e.date,{type:'date',ph:'วันที่'}):fd(e.date)+' '+(pd(e.date).getFullYear()+543))}
+   ${fact('สถานที่',E?inp('ev.venue',e.venue,{ph:'สถานที่'}):esc(e.venue)||'—')}
+   ${fact('ผู้ร่วมงาน',E?inp('ev.att',e.att,{type:'number',ph:'จำนวนคน'}):baht(e.att)+' คน')}
+   ${fact('รูปแบบ',E?inp('ev.fmt',e.fmt,{ph:'รูปแบบงาน'}):esc(e.fmt)||'—')}
+   ${fact('เป้ามูลค่า',E?inp('ev.goal',e.goal,{type:'number',ph:'เป้า'}):baht(e.goal)+' บาท')}</div></div>
+  <div class="card"><h3 style="margin-bottom:8px">ช่องทางติดต่อ</h3>
+   <div class="cp"><div class="av" style="background:${c.c}">${esc(c.n[0])}</div><div style="flex:1"><b style="font-weight:500">${esc(c.n)}</b><p class="s13 muted">ผู้ประสานงานสปอนเซอร์</p></div></div>
+   ${E?`<label class="fl"><span>เปลี่ยนผู้ประสานงาน</span><select data-f="ev.contact">${t.mem.map(m=>`<option ${m.n===c.n?'selected':''}>${esc(m.n)}</option>`).join('')}</select></label>`:''}
+   ${crow('msg','LINE',null,t.line,false)}${crow('mail','อีเมล',null,t.email,false)}${crow('link','ลงทะเบียน','ev.reg',e.reg,E)}
+   <p class="s13 muted" style="margin-top:8px">LINE และอีเมลดึงจากโปรไฟล์ทีม</p></div>
+  <div class="card"><p class="s13 muted" style="margin-bottom:8px">จัดโดย</p><div class="row" style="flex-wrap:nowrap">${logoBox(t,null,40)}<div style="flex:1"><b style="font-weight:500">${esc(t.name)}</b><p class="s13 muted">${esc(t.type)}</p></div></div><button class="btn sec sm" style="margin-top:12px;width:100%" data-a="go" data-v="team">${I('users',14)}ดูโปรไฟล์ทีม</button></div>
+ </div></div>`;
+}
+
+/* ----- search ----- */
+function match(c,e){if(!e)return false;const a=audOf(e)||'';return ['วิ่ง','ออกกำลัง','นักเรียน','นิสิต','นักศึกษา'].some(k=>a.includes(k)&&c.wants.includes(k))}
+const tagsOf=e=>e?((e.tags&&e.tags.length)?e.tags:(teamOf(e).tags||[])):[];
+const hits=(c,T)=>(c.tags||[]).filter(t=>tagsOf(T).includes(t));
+const score=(c,T)=>hits(c,T).length*2+(match(c,T)?1:0);
+function coCard(c,T){
+ const ins=T&&S.deals.some(d=>d.ev===T.id&&d.co===c.id),h=hits(c,T);
+ return `<div class="co">${logo(c)}<div>
+  <h3><button data-a="openCo" data-id="${c.id}">${esc(c.name)}</button>${c.v?`<span class="pill ok">${I('shield',12)}ยืนยันโดยบริษัท</span>`:''}${h.length?`<span class="pill acc">${I('target',12)}ตรง ${h.length} แท็ก</span>`:''}</h3>
+  <p class="d">${esc(c.gives)}</p>
+  <div class="tags">${(c.tags||[]).map(t=>`<span class="pill ${h.includes(t)?'acc':''}">#${esc(t)}</span>`).join('')}</div>
+  <div class="tags" style="margin-top:6px"><span class="pill" style="background:none;padding:0">${I('tag',12)}${esc(c.cat)}</span><span class="pill" style="background:none;padding:0">${I('pin',12)}${esc(c.loc||'—')}</span><span class="pill" style="background:none;padding:0">${I('pkg',12)}${c.sup.map(esc).join(', ')||'—'}</span><span class="pill" style="background:none;padding:0">${I('clock',12)}ตอบเฉลี่ย ${c.resp} วัน</span></div></div>
+  <div class="acts"><input type="checkbox" data-sel="${c.id}" ${S.sel.includes(c.id)?'checked':''} aria-label="เลือก ${esc(c.name)}" ${ins?'disabled':''}>${ins?`<span class="pill ok">${I('check',12)}เพิ่มแล้ว</span>`:`<button class="btn sm sec" data-a="quickAdd" data-id="${c.id}">${I('plus',14)}เพิ่ม</button>`}</div></div>`;
+}
+function vSearch(){
+ const f=S.f,es=evs(),T=tgtEv(),tg=tagsOf(T);
+ const inT=c=>T&&S.deals.some(d=>d.ev===T.id&&d.co===c.id);
+ const base=S.cos.filter(c=>f.showAdded||!inT(c));
+ const active=!!(f.q||f.cats.length||f.sups.length||f.locs.length||f.ver);
+ const L=base.filter(c=>(!f.q||(c.name+c.cat+c.gives+c.wants+(c.tags||[]).join(' ')).toLowerCase().includes(f.q.toLowerCase()))&&(!f.cats.length||f.cats.includes(c.cat))&&(!f.sups.length||c.sup.some(s=>f.sups.includes(s)))&&(!f.locs.length||f.locs.includes(c.loc)||c.loc==='ทั่วประเทศ')&&(!f.ver||c.v)).sort((a,b)=>score(b,T)-score(a,T));
+ const rec=L.filter(c=>score(c,T)>0),rest=L.filter(c=>score(c,T)===0),hidden=S.cos.length-base.length;
+ const cb=(g,v,n)=>`<label><input type="checkbox" data-fl="${g}" value="${esc(v)}" ${f[g].includes(v)?'checked':''}>${esc(v)}<em>${n}</em></label>`;
+ return `<div class="ph"><div><h1>ค้นหาบริษัท</h1><p>${L.length} บริษัท${hidden&&!f.showAdded?` · ซ่อนที่เพิ่มแล้ว ${hidden}`:''} · ข้อมูลตัวอย่าง</p></div></div>
+ ${es.length?`<div class="ctx">${I('target')}<span class="s14">กำลังหาให้</span><select data-tgt aria-label="อีเว้นท์ที่กำลังหาให้">${es.map(e=>`<option value="${e.id}" ${T&&T.id===e.id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>
+  <span class="tags">${tg.map(t=>`<span class="pill acc">#${esc(t)}</span>`).join('')||'<span class="s13 muted">งานนี้ยังไม่มีแท็ก</span>'}</span><button class="btn txt sm sp" data-a="editTags" data-id="${T?T.id:''}">${I('pen',14)}แก้แท็กงาน</button></div>`:''}
+ ${fx('หน้าแรกแนะนำบริษัทจากแท็กของงาน (แท็กที่ตรงเป็นสีน้ำเงิน) · เพิ่มตัวกรองที่ตั้งบริษัท · ติ๊ก "แสดงบริษัทที่เพิ่มแล้ว" เพื่อดูบริษัทที่อยู่ในงานแล้วด้วย ค่าเริ่มต้นซ่อนไว้')}
+ <div class="lay"><div class="flt">
+  <div class="sb">${I('search',16)}<input type="search" data-q placeholder="ค้นหา" value="${esc(f.q)}" aria-label="ค้นหาบริษัท"></div>
+  <label style="margin-top:12px"><input type="checkbox" data-shadd ${f.showAdded?'checked':''}>แสดงบริษัทที่เพิ่มแล้ว</label>
+  <h3>ที่ตั้งบริษัท</h3>${LOCS.map(x=>cb('locs',x,S.cos.filter(c=>c.loc===x).length)).join('')}
+  <h3>หมวดสินค้า</h3>${CATS.map(x=>cb('cats',x,S.cos.filter(c=>c.cat===x).length)).join('')}
+  <h3>สนับสนุนเป็น</h3>${SUPS.map(x=>cb('sups',x,S.cos.filter(c=>c.sup.includes(x)).length)).join('')}
+  <h3>ช่องทางติดต่อ</h3><label><input type="checkbox" data-ver ${f.ver?'checked':''}>ยืนยันโดยบริษัท</label>
+  ${active?`<button class="btn txt sm" style="margin-top:12px" data-a="clrF">${I('x',14)}ล้างตัวกรอง</button>`:''}
+ </div>
+ <div>
+ ${!L.length?'<p class="muted" style="padding:24px 0">ไม่พบบริษัทที่ตรงตัวกรอง</p>':active?`<div class="shd" style="margin-top:0"><h2>ผลค้นหา</h2><p>เรียงตามความตรงกับแท็กของงาน</p></div>${L.map(c=>coCard(c,T)).join('')}`:
+  `${rec.length?`<div class="shd" style="margin-top:0"><h2>แนะนำสำหรับ ${esc(T?T.name:'')}</h2><p>${rec.length} บริษัทที่แท็กตรงกับงาน</p></div>${rec.map(c=>coCard(c,T)).join('')}`:''}
+   ${rest.length?`<div class="shd"><h2>บริษัทอื่น</h2><p>${rest.length} บริษัท</p></div>${rest.map(c=>coCard(c,T)).join('')}`:''}`}
+ ${S.sel.length?`<div class="bulk"><span>เลือก ${S.sel.length} บริษัท</span><button class="btn txt sm" style="color:inherit" data-a="clearSel">ล้าง</button><button class="btn sm sp" data-a="bulkAdd">${I('plus',14)}เพิ่มเข้า ${esc(T?T.name:'อีเว้นท์')}</button></div>`:''}
+ </div></div>`;
+}
+function tagEd(kind,tags){
+ return `<div class="taged">${tags.map((t,i)=>`<span class="pill acc">#${esc(t)}<button class="tx" data-a="tagDel" data-v="${kind}" data-i="${i}" aria-label="ลบแท็ก ${esc(t)}">${I('x',12)}</button></span>`).join('')}<input data-tagin="${kind}" placeholder="พิมพ์แท็กแล้วกด Enter" aria-label="เพิ่มแท็ก"></div>
+ <div class="chips" style="margin-top:8px">${TAGS.filter(t=>!tags.includes(t)).map(t=>`<button class="chip" data-a="tagAdd" data-v="${kind}" data-t="${t}">+ ${t}</button>`).join('')}</div>`;
+}
+const tagView=tags=>tags&&tags.length?`<div class="tags">${tags.map(t=>`<span class="pill acc">#${esc(t)}</span>`).join('')}</div>`:'<p class="s13 muted">ยังไม่มีแท็ก</p>';
+
+/* ----- proposal pdf ----- */
+let DL;
+try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{DL=x||false;if(!DL)document.querySelectorAll('[data-a=dlProp]').forEach(b=>b.hidden=true)},()=>{DL=false});else DL=false}catch(e){DL=false}
+let H2P=null;
+const loadH2P=()=>H2P||(H2P=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=()=>res(window.html2pdf);s.onerror=()=>{H2P=null;rej(new Error('load'))};document.head.append(s)}));
+function propDoc(e){
+ const t=teamOf(e),p=S.props[e.id]||{tiers:[]},c=t.mem.find(m=>m.n===e.contact)||t.mem[0],tg=tagsOf(e);
+ return `<div class="pdoc">
+ <div class="p1"><div class="p1r">${t.logo?`<img class="plg" src="${esc(img(t.logo))}" alt="">`:`<span class="plg" style="background:${t.col}">${esc(t.ini)}</span>`}<span>${esc(t.name)}${t.aff?' · '+esc(t.aff):''}</span></div>
+  <small>ข้อเสนอการสนับสนุน</small><h1>${esc(e.name)}</h1><p>${fd(e.date)} ${pd(e.date).getFullYear()+543} · ${esc(e.venue||'สถานที่ยังไม่ระบุ')} · ${esc(e.fmt||'')}</p></div>
+ <div class="st3"><div><b>${esc(e.age||'—')}</b><span>อายุเฉลี่ยผู้ร่วมงาน (ปี)</span></div><div><b>${baht(e.att)}</b><span>คนเข้างาน</span></div><div><b>${esc(e.interest||'—')}</b><span>${esc(e.inote||'ความสนใจหลัก')}</span></div></div>
+ <div class="bd">
+  ${tg.length?`<div class="tgs" style="margin-top:16px">${tg.map(x=>`<span>#${esc(x)}</span>`).join('')}</div>`:''}
+  <div class="ps"><h2>เกี่ยวกับงาน</h2><p>${esc(e.desc)||'—'}</p></div>
+  <div class="ps"><h2>ใครจะมางานนี้</h2><p>${esc(audOf(e))||'—'}</p></div>
+  <div class="ps"><h2>ทีมผู้จัด</h2><p>${esc(t.desc)||'—'}</p>${t.past.length?`<p>ผลงาน: ${t.past.map(x=>`${esc(x.n)} (${baht(x.p)} คน)`).join(' · ')}</p>`:''}<p>ผู้ติดตาม Instagram ${baht(t.ig)} · TikTok ${baht(t.tt)}</p></div>
+  <div class="ps"><h2>แพ็กเกจสปอนเซอร์</h2>${p.tiers.map(x=>`<div class="tr"><b>${esc(x.n||'แพ็กเกจ')}</b><p><span>ขอ</span>${esc(x.ask)||'—'}</p><p><span>แบรนด์ได้</span>${esc(x.get)||'—'}</p></div>`).join('')||'<p>—</p>'}${p.note?`<p class="nt">${esc(p.note)}</p>`:''}</div>
+  <div class="ps"><h2>ติดต่อ</h2><p>${esc(c.n)} · ผู้ประสานงานสปอนเซอร์</p><p>${[t.line&&'LINE '+esc(t.line),t.email&&esc(t.email),e.reg&&'ลงทะเบียน '+esc(e.reg)].filter(Boolean).join(' · ')||'—'}</p></div>
+ </div><div class="ft">จัดทำโดย ${esc(t.name)} · ${fd(day(0))} ${new Date().getFullYear()+543}</div></div>`;
+}
+async function dlProp(e){
+ if(DL===false){toast('ดาวน์โหลดได้เมื่อเปิดหน้านี้ใน Claude');return}
+ toast('กำลังสร้างไฟล์ PDF…');
+ let box;
+ try{
+  const d=DL||await claude.use('downloads');if(!d){toast('ดาวน์โหลดได้เมื่อเปิดหน้านี้ใน Claude');return}
+  const h=await loadH2P();
+  box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff';box.innerHTML=propDoc(e);document.body.append(box);
+  await document.fonts.ready;
+  const blob=await h().set({margin:0,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',letterRendering:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.tr','.ps h2','.st3']}}).from(box.firstElementChild).outputPdf('blob');
+  box.remove();box=null;
+  await d.save({filename:`Proposal ${e.name.replace(/[^\w฀-๿ .-]/g,'')}.pdf`,data:blob});
+  toast('ดาวน์โหลดข้อเสนอแล้ว');
+ }catch(err){if(box)box.remove();const c=err&&err.code;toast(c==='declined'?'ยกเลิกการดาวน์โหลด':c==='rate_limited'?'รอสักครู่แล้วลองอีกครั้ง':err&&err.message==='load'?'โหลดตัวสร้าง PDF ไม่ได้ ลองอีกครั้ง':'ดาวน์โหลดไม่ได้ในหน้านี้')}
+}
+
+/* ----- company ----- */
+function vCompany(){
+ const c=co(S.co),T=tgtEv(),d=T&&S.deals.find(x=>x.ev===T.id&&x.co===c.id);
+ return `<button class="btn txt sm" data-a="go" data-v="search">${I('left',14)}ผลค้นหา</button>
+ <div class="ph" style="margin-top:12px;align-items:center">${logo(c,56)}<div style="flex:1"><div class="row" style="gap:8px"><h1>${esc(c.name)}</h1><span class="pill">บริษัท</span>${c.v?`<span class="pill ok">${I('shield',12)}ข้อมูลยืนยันโดยบริษัท</span>`:''}</div><p>${esc(c.about)}</p></div>
+ ${T?(d?`<button class="btn pri" data-a="openDeal" data-id="${d.id}">${I(nextLbl(d)[0],16)}เปิดดีลใน ${esc(T.name)}</button>`:`<button class="btn pri" data-a="quickAdd" data-id="${c.id}">${I('plus',16)}เพิ่มเข้า ${esc(T.name)}</button>`):''}</div>
+ ${fx('ยังไม่มีระบบส่งในแอป จึงแสดงข้อมูลติดต่อของผู้ดูแลสปอนเซอร์ด้านขวา กดคัดลอกเบอร์หรืออีเมลแล้วติดต่อเองได้เลย · "Past Event" เดิมเปลี่ยนเป็นงานที่บริษัทเคยสนับสนุน')}
+ <div class="pg2"><div class="card">
+  <div class="info">${I('pkg')}<div><b>สนับสนุนอะไรได้</b>${esc(c.gives)}</div></div>
+  <div class="info">${I('target')}<div><b>อยากเข้าถึงใคร</b>${esc(c.wants)}${match(c,T)?` <span class="pill acc">ตรงกับ ${esc(T.name)}</span>`:''}</div></div>
+  <div class="info">${I('file')}<div><b>ต้องเห็นอะไรในข้อเสนอ</b>${esc(c.need)}</div></div>
+  <div class="info">${I('tag')}<div><b>หมวด</b>${esc(c.cat)} · ${c.sup.map(esc).join(', ')||'—'}</div></div>
+  <div class="info">${I('pin')}<div><b>ที่ตั้ง</b>${esc(c.loc||'—')}</div></div>
+  <div class="info">${I('target')}<div><b>สนใจงานแนว</b>${tagView(c.tags)}</div></div>
+  <div class="info">${I('clock')}<div><b>ตอบเฉลี่ย</b>${c.resp} วัน</div></div></div>
+ <div class="card"><h2 style="margin-bottom:8px">ข้อมูลติดต่อ</h2>
+  <div class="cp"><div class="av" style="background:${c.col}">${esc((c.cname||c.name)[0])}</div><div><b style="font-weight:500">${esc(c.cname||'ยังไม่มีชื่อผู้ติดต่อ')}</b><p class="s13 muted">${esc(c.crole||'ผู้ดูแลสปอนเซอร์')}</p></div></div>
+  ${crow('phone','โทร',null,c.phone,false)}${crow('mail','อีเมล',null,c.email,false)}${crow('msg','LINE',null,c.line,false)}${crow('globe','เว็บไซต์',null,c.web,false)}
+  ${!(c.phone||c.email||c.line)?'<p class="s13 muted">ยังไม่มีข้อมูลติดต่อ</p>':''}
+  <p class="s13 muted" style="margin-top:8px">ข้อมูลตัวอย่าง · ถ้าทีมมีผู้ติดต่ออื่น แก้ได้ในตารางดีลของแต่ละงาน</p></div></div>
+ <div class="shd"><h2>อีเว้นท์ที่เคยสนับสนุน</h2><p>${c.past.length} งาน</p></div>
+ ${c.past.length?`<div class="past">${c.past.map(p=>`<div>${I('cal',20)}<span><b style="font-weight:500">${esc(p[0])}</b><br><span class="s13 muted">โดย ${esc(p[1])}</span></span></div>`).join('')}</div>`:'<p class="muted">ยังไม่มีประวัติบน Meespon ทีมคุณอาจเป็นงานแรก</p>'}`;
+}
+
+/* ----- images & profile helpers ----- */
+const SVG=b=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${b}</svg>`);
+const ppl=(n,x0,y,step,cols)=>Array.from({length:n},(_,i)=>{const x=x0+i*step,c=cols[i%cols.length],sk=['#f1c9a5','#d9a27a','#e8b98f','#b97d55'][i%4];return `<circle cx="${x}" cy="${y}" r="9" fill="${sk}"/><rect x="${x-10}" y="${y+10}" width="20" height="30" rx="8" fill="${c}"/>`}).join('');
+const SAMPLES={
+ start:SVG(`<rect width="400" height="300" fill="#d6e4f7"/><circle cx="330" cy="60" r="26" fill="#fff3c4"/><rect y="200" width="400" height="100" fill="#9ccaa5"/><rect y="236" width="400" height="64" fill="#86b98f"/><rect x="60" y="84" width="16" height="140" fill="#141d3b"/><rect x="324" y="84" width="16" height="140" fill="#141d3b"/><rect x="54" y="70" width="292" height="40" rx="8" fill="#2f4fd8"/><text x="200" y="97" font-family="sans-serif" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">START</text>${ppl(9,92,176,28,['#c8432e','#2f4fd8','#1a7f57','#d98a1f','#7a5bc4'])}`),
+ booth:SVG(`<rect width="400" height="300" fill="#f4ecdc"/><rect y="210" width="400" height="90" fill="#d8c7a4"/>${[30,150,270].map((x,i)=>`<path d="M${x} 120 L${x+50} 80 L${x+100} 120 Z" fill="${['#c8432e','#2f4fd8','#1a7f57'][i]}"/><rect x="${x+4}" y="120" width="92" height="70" fill="#fff"/><rect x="${x}" y="186" width="100" height="22" rx="3" fill="#8c5a33"/><rect x="${x+20}" y="168" width="12" height="18" rx="2" fill="#f2a33a"/><rect x="${x+40}" y="168" width="12" height="18" rx="2" fill="#5c74e2"/><rect x="${x+60}" y="168" width="12" height="18" rx="2" fill="#f2a33a"/>`).join('')}${ppl(7,50,226,50,['#141d3b','#d64b8a','#1f8fa0'])}`),
+ wide:'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300"><rect width="960" height="300" fill="#d6e4f7"/><circle cx="820" cy="70" r="34" fill="#fff3c4"/><path d="M0 210 Q240 170 480 200 T960 190 V300 H0Z" fill="#9ccaa5"/><rect y="250" width="960" height="50" fill="#86b98f"/><rect x="330" y="80" width="16" height="150" fill="#141d3b"/><rect x="614" y="80" width="16" height="150" fill="#141d3b"/><rect x="320" y="66" width="320" height="44" rx="8" fill="#2f4fd8"/><text x="480" y="96" font-family="sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">START</text>${ppl(12,360,186,24,['#c8432e','#2f4fd8','#1a7f57','#d98a1f','#7a5bc4'])}${ppl(5,90,206,34,['#d64b8a','#1f8fa0'])}${ppl(5,720,206,34,['#d98a1f','#2f4fd8'])}</svg>`),
+ group:SVG(`<rect width="400" height="300" fill="#e9edfd"/><rect x="40" y="40" width="320" height="56" rx="10" fill="#141d3b"/><text x="200" y="76" font-family="sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Good Events</text><rect y="250" width="400" height="50" fill="#c9d3f0"/>${ppl(8,60,140,40,['#c8432e','#2f4fd8','#1a7f57','#d98a1f'])}${ppl(9,40,186,40,['#7a5bc4','#2f4fd8','#c8432e'])}`)};
+const img=u=>u&&u.startsWith('sample:')?SAMPLES[u.slice(7)]:u;
+function readImg(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function setImg(path,u){const [o,a,i]=path.split('.'),T=o==='team'?team():ev();if(a==='gallery')(T.gallery=T.gallery||[]).push(u);else if(a==='past')T.past[+i].img=u;else T[a]=u}
+function logoBox(t,up,sz){const tag=up?'label':'div';return `<${tag} class="plogo" style="width:${sz}px;height:${sz}px;background:${t.logo?'var(--sub)':t.col};font-size:${Math.round(sz/3)}px" ${up?'title="เปลี่ยนโลโก้"':''}>${t.logo?`<img src="${esc(img(t.logo))}" alt="">`:esc(t.ini)}${up?`<span class="cam">${I('camera',14)}</span><input type="file" accept="image/*" data-up="${up}" hidden>`:''}</${tag}>`}
+function imgSlot(u,up,ratio){
+ if(u)return `<div class="slot" style="aspect-ratio:${ratio}"><img src="${esc(img(u))}" alt="">${up?`<label class="rep">${I('camera',14)}เปลี่ยนรูป<input type="file" accept="image/*" data-up="${up}" hidden></label>`:''}</div>`;
+ return up?`<label class="slot empty" style="aspect-ratio:${ratio}">${I('camera',20)}<span>เพิ่มรูป</span><input type="file" accept="image/*" data-up="${up}" hidden></label>`:`<div class="slot" style="aspect-ratio:${ratio}">${I('image',24)}</div>`;
+}
+function gallery(list,up){list=list||[];return `<div class="gal">${list.map((u,i)=>`<div class="gi"><img src="${esc(img(u))}" alt=""><button class="x" data-a="delImg" data-v="${up}.${i}" aria-label="ลบรูป">${I('x',14)}</button></div>`).join('')}<label class="gi add">${I('plus',20)}<span>เพิ่มรูป</span><input type="file" accept="image/*" multiple data-up="${up}" hidden></label></div>${list.some(u=>String(u).startsWith('sample:'))?'<p class="s13 muted" style="margin-top:8px">มีรูปตัวอย่าง ลบหรือเพิ่มรูปจริงของทีมได้</p>':''}`}
+const inp=(f,v,o={})=>`<input data-f="${f}" value="${esc(v)}" ${o.type?`type="${o.type}"`:''} ${o.type==='number'?'min="0"':''} placeholder="${esc(o.ph||'')}" class="${o.cls||''}" aria-label="${esc(o.ph||f)}">`;
+const ta=(f,v,ph='')=>`<textarea data-f="${f}" placeholder="${esc(ph)}" aria-label="${esc(ph||f)}">${esc(v)}</textarea>`;
+const fact=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+function crow(ic,label,f,val,E){
+ if(E&&f)return `<label class="cr">${I(ic,16)}<span>${label}</span>${inp(f,val,{ph:label})}</label>`;
+ if(!val)return '';
+ const v=esc(val);return `<div class="cr">${I(ic,16)}<span>${label}</span><b>${v}</b><button class="ib2" data-a="copy" data-v="${v}" aria-label="คัดลอก${label}">${I('copy',14)}</button></div>`;
+}
+const profBar=(k,E,can,id)=>`<div class="pbar">${I(E?'pen':'eye',16)}<span>${E?'กำลังแก้ไข บันทึกอัตโนมัติทุกช่อง':'หน้าที่บริษัทและคนอื่นเห็น กด "พรีวิว" เพื่อดูแบบเต็มจอ'}</span><button class="btn sec sm sp" data-a="pv" data-v="${k}" data-id="${id}">${I('eye',14)}พรีวิว</button>${can?`<button class="btn ${E?'pri':'sec'} sm" data-a="editT" data-v="${k}">${I(E?'check':'pen',14)}${E?'เสร็จสิ้น':'แก้ไขโปรไฟล์'}</button>`:''}</div>`;
+
+/* ----- team ----- */
+function vTeam(){
+ const t=team(),me=t.mem.find(m=>m.email===S.session),can=canEdit(t),E=S.edit==='team'&&can,ups=upcoming();
+ const avg=t.past.length?Math.round(t.past.reduce((a,p)=>a+Number(p.p||0),0)/t.past.length):0;
+ const ctc=t.mem.find(m=>m.r==='owner')||t.mem[0];
+ return `${profBar('team',E,can,t.id)}${can?`<label class="chk s14" style="margin:-4px 0 12px"><input type="checkbox" data-pubt ${t.pub!==false?'checked':''}>แสดงทีมนี้และอีเว้นท์ในหน้า Event Discover</label>`:''}
+ ${fx('โครงเดียวกับตัวอย่าง: ตัวตนทีมอยู่ซ้าย ข้อมูลสรุปและช่องทางติดต่ออยู่ขวา ใส่โลโก้ รูปผลงาน และรูปบรรยากาศได้ กด "แก้ไขโปรไฟล์" เพื่อแก้ทุกช่องในที่เดิม · หน้านี้คือ "ทีม" ส่วนรายละเอียดของแต่ละงานอยู่ใน "โปรไฟล์อีเว้นท์"')}
+ <div class="prof"><div>
+  <div class="phero">${logoBox(t,'team.logo',88)}<div style="flex:1">
+   ${E?`<div class="grid" style="gap:8px">${inp('team.name',t.name,{cls:'h1i',ph:'ชื่อทีม'})}${inp('team.type',t.type,{ph:'ประเภททีม'})}${inp('team.aff',t.aff,{ph:'สังกัด'})}</div>`:`<div class="row" style="gap:8px"><h1>${esc(t.name)}</h1><span class="pill">ทีม</span></div><p class="ptag">${esc(t.type)||'<span class="muted">ยังไม่ระบุประเภททีม</span>'}</p>
+   <div class="tags">${t.aff?`<span class="pill ${t.affV?'ok':''}">${I(t.affV?'shield':'grad',12)}${esc(t.aff)}${t.affV?' · ยืนยันแล้ว':''}</span>`:''}<span class="pill">${I('users',12)}${t.mem.length} สมาชิก</span><span class="pill">${I('cal',12)}จัดมาแล้ว ${t.past.length} งาน</span></div>`}
+  </div></div>
+  <div class="tagrow" style="margin-top:16px"><span class="s13 muted">ทีมนี้เกี่ยวกับ</span>${E?'':tagView(t.tags)}</div>${E?`<div class="card" style="margin-top:8px">${tagEd('team',t.tags||[])}<p class="s13 muted" style="margin-top:8px">แท็กของทีมเป็นค่าเริ่มต้นของอีเว้นท์ใหม่</p></div>`:''}
+  <nav class="ptabs">${[['p-about','เกี่ยวกับ'],['p-events','อีเว้นท์'],['p-gal','บรรยากาศ'],['p-mem','สมาชิก']].map(([id,l],i)=>`<button class="${i?'':'on'}" data-a="jump" data-v="${id}">${l}</button>`).join('')}${t.web?`<a class="sp" href="https://${esc(t.web)}" target="_blank" rel="noopener">${I('link',14)}${esc(t.web)}</a>`:''}</nav>
+  <section id="p-about"><h2>เกี่ยวกับทีม</h2>${E?ta('team.desc',t.desc,'ทีมนี้คือใคร จัดงานแบบไหน'):`<p class="lead">${esc(t.desc)||'<span class="muted">ยังไม่มีคำอธิบาย</span>'}</p>`}
+   <h3 class="sh">กลุ่มผู้ร่วมงานปกติ</h3>${E?ta('team.aud',t.aud,'เช่น นักวิ่งมือใหม่ อายุ 18–30'):`<p>${esc(t.aud)||'<span class="muted">ยังไม่ระบุ</span>'}</p>`}<p class="s13 muted" style="margin-top:4px">เป็นค่าเริ่มต้นของทุกอีเว้นท์ แต่ละงานเปลี่ยนเองได้</p></section>
+  <section id="p-events"><div class="row" style="margin-bottom:12px"><h2>อีเว้นท์ที่ผ่านมา</h2><button class="btn sec sm sp" data-a="addPast">${I('plus',14)}เพิ่ม</button></div>
+   <div class="pcards">${t.past.map((p,i)=>`<div class="pc">${imgSlot(p.img,`team.past.${i}`,'16/10')}<div class="pcb"><div class="row"><b>${esc(p.n)}</b>${E?`<button class="btn txt sm sp" data-a="delPast" data-i="${i}" aria-label="ลบ ${esc(p.n)}">${I('trash',14)}</button>`:''}</div><p class="s13 muted">${baht(p.p)} คน · สปอนเซอร์ ${esc(p.s)}</p></div></div>`).join('')||'<p class="muted">ยังไม่มี เพิ่มอย่างน้อย 1 งานให้บริษัทเชื่อใจ</p>'}</div>
+   ${ups.length?`<h3 class="sh" style="margin-top:24px">กำลังจะจัด</h3><div class="pcards">${ups.map(e=>`<button class="pc" data-a="openEvP" data-id="${e.id}">${imgSlot(e.cover,null,'16/10')}<div class="pcb row" style="flex-wrap:nowrap">${stub(e.date)}<div><b>${esc(e.name)}</b><p class="s13 muted">${baht(e.att)} คน · ${esc(e.venue||'ยังไม่ระบุสถานที่')}</p></div></div></button>`).join('')}</div>`:''}</section>
+  <section id="p-gal"><h2>บรรยากาศ</h2>${gallery(t.gallery,'team.gallery')}</section>
+  <section id="p-mem"><div class="row" style="margin-bottom:12px"><h2>สมาชิก</h2><button class="btn sec sm sp" data-a="invite">${I('userp',14)}เชิญเข้าทีม</button></div>
+   <div class="mg">${t.mem.map((m,i)=>`<div class="mc"><div class="av" style="background:${m.c};width:40px;height:40px">${esc(m.n[0])}</div><div style="flex:1"><b style="font-weight:500">${esc(m.n)}</b>${m.n===ME?' <span class="s13 muted">(คุณ)</span>':''}<br>${myRole(t)==='owner'&&m.r!=='owner'?`<select data-mr="${i}" aria-label="สิทธิ์ของ ${esc(m.n)}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${m.r===k?'selected':''}>${k==='owner'?'โอนสิทธิ์เจ้าของ':v}</option>`).join('')}</select>`:`<span class="s13 muted">${ROLES[m.r]}</span>`}</div></div>`).join('')}</div>
+   <p class="s13 muted" style="margin-top:8px">เจ้าของทีมตั้งผู้ดูแลร่วมหรือโอนสิทธิ์เจ้าของได้ · ผู้ดูแลร่วมแก้โปรไฟล์ทีมได้ · ลูกทีมจัดการดีลได้</p></section>
+ </div>
+ <div class="pside">
+  <div class="card"><div class="psc">${logoBox(t,null,56)}<b>${esc(t.name)}</b></div><div class="facts">
+   ${fact('ก่อตั้ง',E?inp('team.founded',t.founded,{ph:'พ.ศ.'}):esc(t.founded)||'—')}
+   ${fact('สังกัด',esc(t.aff)||'—')}
+   ${fact('สมาชิก',t.mem.length+' คน')}
+   ${fact('ผู้ร่วมงานเฉลี่ย',avg?baht(avg)+' คน':'—')}
+   ${fact('Instagram',E?inp('team.ig',t.ig,{type:'number',ph:'ผู้ติดตาม IG'}):baht(t.ig)+' คน')}
+   ${fact('TikTok',E?inp('team.tt',t.tt,{type:'number',ph:'ผู้ติดตาม TikTok'}):baht(t.tt)+' คน')}</div>
+   ${E?'':`<div class="soc">${t.igh?`<a href="https://instagram.com/${esc(t.igh.replace('@',''))}" target="_blank" rel="noopener" aria-label="Instagram">${I('ig',16)}</a>`:''}${t.tth?`<a href="https://tiktok.com/${esc(t.tth)}" target="_blank" rel="noopener" aria-label="TikTok">${I('music',16)}</a>`:''}${t.fb?`<a href="https://facebook.com/search/top?q=${encodeURIComponent(t.fb)}" target="_blank" rel="noopener" aria-label="Facebook">${I('fb',16)}</a>`:''}${t.web?`<a href="https://${esc(t.web)}" target="_blank" rel="noopener" aria-label="เว็บไซต์">${I('globe',16)}</a>`:''}</div>`}</div>
+  <div class="card"><h3 style="margin-bottom:8px">ช่องทางติดต่อ</h3>
+   <div class="cp"><div class="av" style="background:${ctc.c}">${esc(ctc.n[0])}</div><div><b style="font-weight:500">${esc(ctc.n)}</b><p class="s13 muted">ผู้ติดต่อหลัก · ${ROLES[ctc.r]}</p></div></div>
+   ${crow('msg','LINE','team.line',t.line,E)}${crow('mail','อีเมล','team.email',t.email,E)}${crow('ig','Instagram','team.igh',t.igh,E)}${crow('music','TikTok','team.tth',t.tth,E)}${crow('fb','Facebook','team.fb',t.fb,E)}${crow('globe','เว็บไซต์','team.web',t.web,E)}
+   ${!E&&!(t.line||t.email||t.igh||t.tth||t.fb||t.web)?'<p class="s13 muted">ยังไม่มีช่องทาง กด "แก้ไขโปรไฟล์" เพื่อเพิ่ม</p>':''}
+   <p class="s13 muted" style="margin-top:8px">แสดงบนโปรไฟล์และทุกอีเว้นท์ของทีม</p></div>
+ </div></div>`;
+}
+
+/* ----- journey ----- */
+const STAGES=[
+ ['ตั้งทีม','อยากเริ่มหาสปอนเซอร์โดยไม่ต้องเตรียมเอกสารเยอะ','ข้อมูลทีมกระจายอยู่ในหัวคนเก่า','สร้างทีม กรอกโปรไฟล์ครั้งเดียว ใช้ทุกงาน'],
+ ['วางแผนงาน','อยากรู้ว่าต้องได้เท่าไรและเหลือเวลาแค่ไหน','ไม่มีเป้ากับวันนับถอยหลังที่ทั้งทีมเห็น','สร้างอีเว้นท์ 3 ช่อง ได้เป้าและสถานะเสี่ยงทันที'],
+ ['หาบริษัท','อยากรู้ว่าใครน่าจะให้และติดต่อใคร','ส่ง 120 ที่ ได้ 4 เพราะยิงไม่ตรงคน','กรองตามหมวด กลุ่มคน ช่องทางที่ยืนยัน เพิ่มได้ 1 คลิก'],
+ ['ทำข้อเสนอ','อยากได้ข้อเสนอที่บริษัทอ่านแล้วตัดสินใจได้','กรอกข้อมูลซ้ำทุกฉบับ ตัวเลขไม่ตรงกัน','ข้อเสนอประกอบจากข้อมูลทีมและงาน กรอกแค่แพ็กเกจ'],
+ ['ติดต่อและติดตาม','อยากติดต่อคนตัดสินใจ และไม่ลืมตาม','หาเบอร์และอีเมลไม่เจอ ส่งแล้วเงียบ ลืมตาม','มีเบอร์และอีเมลผู้ดูแลในตาราง คัดลอก 1 คลิก ระบบเตือนตาม'],
+ ['คุยและปิดดีล','อยากรู้ว่าคุยอะไรไปแล้วและตกลงอะไรไว้','คุยกระจายใน LINE อีเมล ไม่รู้ใครดูแล','บันทึกการคุยไว้ในดีล ทั้งทีมเห็นต่อ มีผู้รับผิดชอบชัด'],
+ ['ส่งมอบ','อยากทำตามสัญญาครบในวันงาน','ลืมว่าสัญญาอะไรไว้กับแบรนด์ไหน','เช็กลิสต์ส่งมอบต่อดีล ขึ้นคิวเมื่อใกล้วันงาน'],
+ ['ส่งต่อรุ่น','อยากให้ปีหน้าไม่ต้องเริ่มจากศูนย์','ข้อมูลหายตอนเปลี่ยนกรรมการ','ดีลและสปอนเซอร์ผูกกับทีม ชวนกลับมา 1 คลิก']];
+const JOBS=[
+ ['ติดต่อบริษัท','ภาพรวมทีม',['ติดต่อ (ในคิว)','คัดลอกเบอร์หรืออีเมล','บันทึกว่าติดต่อแล้ว'],'overview','โทรหรือส่งเองนอกแอป ระบบตั้งวันตามให้'],
+ ['บันทึกว่าตามแล้ว','ภาพรวมทีม',['ตามแล้ว (ในคิว)'],'overview','เลื่อนวันตามไป 3 วัน มีปุ่มเลิกทำ'],
+ ['จดผลการคุย','ภาพรวมทีม',['ติดต่อ','บันทึก'],'overview','ทั้งทีมเห็นประวัติเดียวกัน'],
+ ['ปิดดีลที่ตกลงกันได้','ภาพรวมทีม',['เปิด','ตกลงแล้ว'],'overview','มูลค่าดึงจากแพ็กเกจที่เลือก แก้ได้'],
+ ['รับดีลที่ไม่มีคนดูแล','ภาพรวมทีม',['รับเอง'],'overview',''],
+ ['หาบริษัทให้งาน','ภาพรวมทีม',['หาบริษัท (การ์ดงาน)','เพิ่ม'],'overview','หน้าแรกแนะนำจากแท็กของงาน ซ่อนบริษัทที่เพิ่มแล้ว'],
+ ['ตั้งแท็กของงาน','หน้าอีเว้นท์',['โปรไฟล์อีเว้นท์','แก้แท็ก','เลือกแท็ก'],'event','แท็กใช้แนะนำบริษัท'],
+ ['เพิ่มหลายบริษัทพร้อมกัน','ค้นหาบริษัท',['ติ๊กเลือก','เพิ่มเข้างาน'],'search','นับติ๊กเป็นการเลือก ไม่ใช่ขั้นตอน'],
+ ['เพิ่มบริษัทจากหน้าบริษัท','โปรไฟล์บริษัท',['เพิ่มเข้างาน'],'company',''],
+ ['ดาวน์โหลดข้อเสนอ PDF','หน้าอีเว้นท์',['แท็บข้อเสนอ','ดาวน์โหลด'],'event','ไฟล์ A4 แนบอีเมลได้เลย'],
+ ['แก้เบอร์ อีเมล Note ในตาราง','หน้าอีเว้นท์',['แก้ไข'],'event','พิมพ์ได้ทุกช่องในตาราง'],
+ ['ดูหน้าอีเว้นท์แบบที่คนอื่นเห็น','หน้าอีเว้นท์',['โปรไฟล์อีเว้นท์','พรีวิว'],'event','กด "จัดโดย" ต่อไปดูทีมได้'],
+ ['ทำข้อเสนอของงาน','ภาพรวมทีม',['การ์ดงาน','แท็บข้อเสนอ','ใช้แม่แบบ'],'overview','ข้อมูลทีมและงานเติมให้อัตโนมัติ'],
+ ['เช็กของที่ต้องส่งมอบ','ภาพรวมทีม',['เช็กรายการ','ติ๊ก'],'overview','ขึ้นคิวเองเมื่อเหลือไม่เกิน 7 วัน'],
+ ['ชวนสปอนเซอร์เก่ากลับมา','ภาพรวมทีม',['ชวนเข้างานถัดไป'],'overview',''],
+ ['สร้างอีเว้นท์ใหม่','ทุกหน้า',['สร้างอีเว้นท์','สร้าง'],'overview','กรอก 3 ช่อง กลุ่มผู้ร่วมงานมาจากทีม'],
+ ['มอบหมายผู้รับผิดชอบ','หน้าอีเว้นท์',['เลือกชื่อ (dropdown)','ชื่อเล่น'],'event',''],
+ ['สลับทีม','ทุกหน้า',['ชื่อทีม','เลือกทีม'],'overview',''],
+ ['เชิญสมาชิก','ทุกหน้า',['โปรไฟล์ทีม','เชิญ','บันทึก'],'team',''],
+ ['ใส่รูปในโปรไฟล์ทีม','ทุกหน้า',['โปรไฟล์ทีม','เพิ่มรูป'],'team','แล้วเลือกไฟล์จากเครื่อง'],
+ ['เรียงตารางดีล','หน้าอีเว้นท์',['หัวคอลัมน์'],'event','กดซ้ำเพื่อสลับลำดับ']];
+function vJourney(){
+ const arr=I('right',12);
+ return `<div class="ph"><div><h1>Journey และจำนวนคลิก</h1><p>เส้นทางของทีมผู้จัดงาน ตั้งแต่ตั้งทีมจนส่งต่อรุ่น และงานที่ต้องทำได้ภายใน 3 คลิก</p></div></div>
+ <div class="shd" style="margin-top:0"><h2>Customer journey</h2><p>เลื่อนดูได้ แต่ละขั้น: งานที่อยากทำ (JTBD) · ปัญหาเดิม · Meespon ช่วยยังไง</p></div>
+ <div class="jstages">${STAGES.map((s,i)=>`<div class="js"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><p class="pain">${s[2]}</p><p style="color:var(--ok)">${s[3]}</p></div>`).join('')}</div>
+ <div class="shd"><h2>งานที่ทำบ่อย กี่คลิก</h2><p>นับจากหน้าเริ่มต้น การพิมพ์ไม่นับเป็นคลิก ทุกงานไม่เกิน 3</p></div>
+ <table class="stack jt"><thead><tr><th>งาน</th><th>เริ่มจาก</th><th>เส้นทาง</th><th>คลิก</th><th></th></tr></thead><tbody>
+ ${JOBS.map((j,i)=>`<tr><td><b style="font-weight:500">${j[0]}</b>${j[4]?`<br><span class="s13 muted">${j[4]}</span>`:''}</td><td class="s13">${j[1]}</td><td><div class="path">${j[2].map(x=>`<span>${x}</span>`).join(arr)}</div></td><td><span class="cc">${j[2].length}</span></td><td><button class="btn sm sec" data-a="tryJob" data-v="${j[3]}">${I('play',12)}ลอง</button></td></tr>`).join('')}
+ </tbody></table>
+ <div class="card" style="margin-top:24px"><h2>หลักที่ใช้ลดคลิก</h2>
+  <div class="info">${I('target')}<div><b>บริบทติดตัว</b>หน้าค้นหาจำงานที่กำลังหาให้ ปุ่มเพิ่มจึงไม่ต้องถามซ้ำ</div></div>
+  <div class="info">${I('home')}<div><b>ลงมือจากคิว</b>งานประจำวันกดจากภาพรวมทีมได้เลย ไม่ต้องเข้าไปหาในแต่ละอีเว้นท์</div></div>
+  <div class="info">${I('pen')}<div><b>ร่างไว้ให้</b>ข้อความเปิด แพ็กเกจ และค่ากลุ่มผู้ร่วมงานเติมไว้ก่อน ผู้ใช้แค่ตรวจแล้วกด</div></div>
+  <div class="info">${I('rotate')}<div><b>เลิกทำได้</b>การกดครั้งเดียวที่มีผล เช่น ติดตามหรือรับเอง มีปุ่มเลิกทำ จึงไม่ต้องมีกล่องยืนยัน</div></div></div>`;
+}
+
+/* ----- drawer ----- */
+function drawer(){
+ if(!S.deal){$('#drawer').innerHTML='';return}
+ const d=dl(S.deal),c=co(d.co),e=evById(d.ev),i=ST.findIndex(s=>s.k===d.s),P=pct(e),mem=teamOf(e).mem;
+ const nx={
+  todo:`<h3>${I('phone')}ติดต่อ ${esc(c.name)}</h3><p class="s14">โทรหรือส่งอีเมลพร้อมข้อเสนอ แล้วกดบันทึก ระบบจะเตือนให้ตามใน 3 วัน</p><p class="s13 muted" style="margin:6px 0 12px">บริษัทนี้อยากเห็น: ${esc(c.need)} · ข้อเสนอพร้อม ${P}%</p>
+   <div class="row"><button class="btn sec" data-a="dlProp" ${DL===false?'hidden':''}>${I('dl',16)}ดาวน์โหลดข้อเสนอ</button><button class="btn pri" data-a="contacted">${I('check',16)}บันทึกว่าติดต่อแล้ว</button></div>`,
+  sent:`<h3>${I('clock')}รอบริษัทตอบ</h3><p class="s14">ตามครั้งถัดไป ${fd(d.fu)} · ${esc(c.name)} ตอบเฉลี่ย ${c.resp} วัน</p><div class="row" style="margin-top:12px"><button class="btn sec" data-a="followed" data-id="${d.id}">${I('check',16)}ตามแล้ว</button><button class="btn pri" data-a="setS" data-v="talk">${I('msg',16)}บริษัทตอบแล้ว</button></div>`,
+  talk:`<h3>${I('msg')}กำลังคุย</h3><label class="fl"><span>มูลค่าถ้าตกลง (บาท รวมสินค้า)</span><input type="number" min="0" data-f="deal.val" value="${d.val||''}" placeholder="ว่างไว้ ระบบใช้มูลค่าจากแพ็กเกจแรก"></label>
+   <div class="row"><button class="btn pri" data-a="closeWon" style="background:#1f9d6b">${I('checkc',16)}ตกลงแล้ว</button><button class="btn sec" data-a="setS" data-v="lost" style="color:var(--bad)">${I('x',16)}ปฏิเสธ</button><button class="btn txt sm sp" data-a="followed" data-id="${d.id}">เลื่อนวันตาม</button></div>`,
+  deal:`<h3>${I('pkg')}ส่งมอบตามที่สัญญา</h3>${DELIV.map((x,k)=>`<label class="chk"><input type="checkbox" data-chk="${k}" ${(d.chk||[])[k]?'checked':''}>${x}</label>`).join('')}<p class="s13 muted" style="margin-top:4px">ติ๊กครบ ระบบย้ายเป็น "ส่งมอบครบ" ให้เอง</p>`,
+  done:`<h3>${I('checkc')}จบแล้ว</h3><p class="s14">มูลค่า ${baht(d.val)} บาท นับในเป้าแล้ว และขึ้นเป็นประวัติให้ทีมปีหน้าชวนกลับมาได้</p>`,
+  lost:`<h3>${I('x')}ปฏิเสธ</h3><p class="s14">จดเหตุผลในโน้ต รุ่นต่อไปจะรู้ก่อนติดต่ออีก</p><button class="btn sec sm" style="margin-top:12px" data-a="setS" data-v="todo">เปิดดีลใหม่</button>`}[d.s];
+ const ph=cf(d,'phone'),em=cf(d,'email'),ln=cf(d,'line'),cn=cf(d,'cname');
+ $('#drawer').innerHTML=`<div class="dw" data-a="closeDeal"><div class="dwp" role="dialog" aria-label="ดีล ${esc(c.name)}">
+  <div class="row" style="flex-wrap:nowrap">${logo(c)}<div style="flex:1"><h2>${esc(c.name)}</h2><p class="s13 muted">${esc(e.name)} · ${stTag(d.s)}</p></div><button class="ib" data-a="closeDeal" aria-label="ปิด">${I('x')}</button></div>
+  <div class="steps">${ST.slice(0,5).map((s,k)=>`<i class="${d.s!=='lost'&&k<=i?'on':''}"></i>`).join('')}</div><div class="stl">${ST.slice(0,5).map(s=>`<span>${s.t}</span>`).join('')}</div>
+  <div class="card" style="margin-top:20px;padding:16px"><div class="cp"><div class="av" style="background:${c.col}">${esc((cn||c.name)[0])}</div><div style="flex:1"><b style="font-weight:500">${esc(cn||'ยังไม่มีชื่อผู้ติดต่อ')}</b><p class="s13 muted">${esc(c.crole||'ผู้ดูแลสปอนเซอร์')}</p></div></div>
+   ${crow('phone','โทร',null,ph,false)}${crow('mail','อีเมล',null,em,false)}${crow('msg','LINE',null,ln,false)}${!(ph||em||ln)?'<p class="s13 muted">ยังไม่มีข้อมูลติดต่อ</p>':''}
+   <details class="ced"><summary>${I('pen',14)}แก้ข้อมูลติดต่อ</summary><div class="grid" style="gap:8px;margin-top:8px">${inp('deal.cname',cn,{ph:'ชื่อผู้ติดต่อ'})}${inp('deal.phone',ph,{ph:'เบอร์โทร'})}${inp('deal.email',em,{ph:'อีเมล'})}${inp('deal.line',ln,{ph:'LINE'})}</div></details></div>
+  <div class="nx">${nx}</div>
+  <h3 style="margin-bottom:8px">บันทึกการติดต่อ</h3>
+  <div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:12px">${inp('deal.draft',d.draft||'',{ph:'เช่น โทรคุยกับคุณนก ขอรูปงานเพิ่ม'})}<button class="btn sec" data-a="logAdd">บันทึก</button></div>
+  <div class="tl">${(d.log||[]).map(l=>`<div><span>${fd(l.d)}</span>${esc(l.t)}</div>`).join('')||'<p class="muted s13">ยังไม่มีบันทึก</p>'}</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+   <label class="fl"><span>ผู้รับผิดชอบ</span><select data-dd="own" data-id="${d.id}"><option value="">+ มอบหมาย</option>${mem.map(m=>`<option ${d.own===m.n?'selected':''}>${esc(m.n)}</option>`).join('')}</select></label>
+   <label class="fl"><span>ติดตามครั้งถัดไป</span><input type="date" data-f="deal.fu" value="${d.fu}"></label></div>
+  <label class="fl"><span>Note</span><textarea data-f="deal.note" style="min-height:64px">${esc(d.note)}</textarea></label>
+  <button class="btn txt sm" data-a="openCo" data-id="${c.id}">${I('brief',14)}ดูโปรไฟล์บริษัท</button>
+ </div></div>`;
+}
+function propText(e){
+ const t=teamOf(e),p=S.props[e.id]||{tiers:[]};
+ return [`ข้อเสนอการสนับสนุน: ${e.name}`,`จัดโดย ${t.name}${t.aff?' ('+t.aff+')':''}`,'',
+  `วันที่ ${fd(e.date)} ${pd(e.date).getFullYear()+543} · ${e.venue||'สถานที่ยังไม่ระบุ'} · ${e.fmt||''}`,
+  `ผู้ร่วมงานประมาณ ${baht(e.att)} คน อายุ ${e.age||'-'} ปี · ${e.interest||''} ${e.inote?'('+e.inote+')':''}`,`กลุ่มผู้ร่วมงาน: ${audOf(e)||'-'}`,'',
+  `เกี่ยวกับทีม: ${t.desc||'-'}`,t.past.length?`ผลงาน: ${t.past.map(x=>`${x.n} ${baht(x.p)} คน`).join(', ')}`:'','',
+  'แพ็กเกจ',...p.tiers.map(x=>`- ${x.n}: ขอ ${x.ask} / แบรนด์ได้ ${x.get}`),p.note?`\n${p.note}`:'','',
+  `ติดต่อ: ${e.contact||ME}${t.line?' · LINE '+t.line:''}${t.email?' · '+t.email:''}`].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+
+/* ----- public preview ----- */
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9ก-๙]+/g,'-').replace(/^-|-$/g,'');
+function bigstats(e,E){return `<div class="bigs">${[['user',E?inp('ev.age',e.age,{ph:'เช่น 18–25'}):esc(e.age||'—'),'อายุเฉลี่ยผู้ร่วมงาน (ปี)'],['users',E?inp('ev.att',e.att,{type:'number',ph:'จำนวนคน'}):baht(e.att),'คนเข้างาน'],['activity',E?inp('ev.interest',e.interest,{ph:'เช่น Running'}):esc(e.interest||'—'),E?inp('ev.inote',e.inote,{ph:'เช่น รวมตัวคนชอบกีฬา'}):esc(e.inote||'ความสนใจหลัก')]].map(([ic,n,l])=>`<div class="bs"><span class="bi">${I(ic,24)}</span><div style="flex:1"><div class="bn">${n}</div><p>${l}</p></div></div>`).join('')}</div>`}
+const orgChip=(t,pv)=>`<button class="org" ${pv?`data-a="pv" data-v="team" data-id="${t.id}"`:'data-a="go" data-v="team"'}>${logoBox(t,null,28)}<span>จัดโดย <b>${esc(t.name)}</b></span>${I('right',14)}</button>`;
+function pubEvent(e,mode='pv',gated=false){const site=mode==='site';
+ const t=teamOf(e),p=S.props[e.id]||{tiers:[]},c=t.mem.find(m=>m.n===e.contact)||t.mem[0];
+ return `${e.cover?`<div class="cover">${imgSlot(e.cover,null,'16/5')}</div>`:''}
+ <div class="phero" style="margin-top:16px">${stub(e.date)}<div style="flex:1"><h1>${esc(e.name)}</h1><div class="meta"><span>${I('cal',14)}${fd(e.date)} ${pd(e.date).getFullYear()+543}</span><span>${I('pin',14)}${esc(e.venue||'ยังไม่ระบุสถานที่')}</span><span>${I('tag',14)}${esc(e.fmt||'—')}</span></div></div></div>
+ <div class="row" style="margin-top:12px">${site?`<a class="org" href="#t-${t.id}">${logoBox(t,null,28)}<span>จัดโดย <b>${esc(t.name)}</b></span>${I('right',14)}</a>`:orgChip(t,true)}${tagView(e.tags)}</div>
+ ${bigstats(e,false)}
+ <div class="prof"><div>
+  <section><h2>เกี่ยวกับงาน</h2><p class="lead">${esc(e.desc)||'—'}</p></section>
+  <section><h2>ใครจะมางานนี้</h2><p class="lead">${esc(audOf(e))||'—'}</p></section>
+  ${p.tiers.length?`<section><h2>แพ็กเกจสปอนเซอร์</h2><div class="pcards">${p.tiers.map(x=>`<div class="pc"><div class="pcb"><b>${esc(x.n||'แพ็กเกจ')}</b><p class="s14" style="margin-top:6px">${esc(x.get)}</p><p class="s13 muted" style="margin-top:8px">ขอ: ${esc(x.ask)}</p></div></div>`).join('')}</div></section>`:''}
+  ${(e.gallery||[]).length?`<section><h2>รูปจากงาน</h2><div class="gal">${e.gallery.map(u=>`<div class="gi"><img src="${esc(img(u))}" alt=""></div>`).join('')}</div></section>`:''}
+ </div><div class="pside">
+  <div class="card"><div class="facts">${fact('วันที่',fd(e.date)+' '+(pd(e.date).getFullYear()+543))}${fact('สถานที่',esc(e.venue)||'—')}${fact('ผู้ร่วมงาน',baht(e.att)+' คน')}${fact('รูปแบบ',esc(e.fmt)||'—')}</div></div>
+  ${gated?lockCard('สมัครฟรีเพื่อดูช่องทางติดต่อและข้อมูลทีมผู้จัด'):`<div class="card"><h3 style="margin-bottom:8px">ช่องทางติดต่อ</h3><div class="cp"><div class="av" style="background:${c.c}">${esc(c.n[0])}</div><div><b style="font-weight:500">${esc(c.n)}</b><p class="s13 muted">ผู้ประสานงานสปอนเซอร์</p></div></div>
+   ${crow('msg','LINE',null,t.line,false)}${crow('mail','อีเมล',null,t.email,false)}${crow('link','ลงทะเบียน',null,e.reg,false)}</div>`}
+  <div class="card"><p class="s13 muted" style="margin-bottom:8px">จัดโดย</p><div class="row" style="flex-wrap:nowrap">${logoBox(t,null,40)}<div style="flex:1"><b style="font-weight:500">${esc(t.name)}</b><p class="s13 muted">${esc(t.type)}</p></div></div><button class="btn sec sm" style="margin-top:12px;width:100%" ${site?`data-a="goT" data-id="${t.id}"`:`data-a="pv" data-v="team" data-id="${t.id}"`}>${I('users',14)}ดูทีมนี้</button></div>
+ </div></div>`;
+}
+function pubTeam(t,mode='pv'){const site=mode==='site';
+ const ups=S.events.filter(e=>e.team===t.id&&diff(e.date)>=0).sort((a,b)=>a.date<b.date?-1:1);
+ const avg=t.past.length?Math.round(t.past.reduce((a,p)=>a+Number(p.p||0),0)/t.past.length):0;
+ return `<div class="phero">${logoBox(t,null,88)}<div style="flex:1"><h1>${esc(t.name)}</h1><p class="ptag">${esc(t.type)}</p><div class="tags">${t.aff?`<span class="pill ${t.affV?'ok':''}">${I(t.affV?'shield':'grad',12)}${esc(t.aff)}${t.affV?' · ยืนยันแล้ว':''}</span>`:''}<span class="pill">${I('users',12)}${t.mem.length} สมาชิก</span><span class="pill">${I('cal',12)}จัดมาแล้ว ${t.past.length} งาน</span></div><div style="margin-top:8px">${tagView(t.tags)}</div></div></div>
+ <div class="prof" style="margin-top:24px"><div>
+  <section style="padding-top:0"><h2>เกี่ยวกับทีม</h2><p class="lead">${esc(t.desc)||'—'}</p><h3 class="sh">กลุ่มผู้ร่วมงานปกติ</h3><p>${esc(t.aud)||'—'}</p></section>
+  ${ups.length?`<section><h2>อีเว้นท์ที่กำลังจะจัด</h2><div class="pcards">${ups.map(e=>`<button class="pc" ${site?`data-a="goE"`:`data-a="pv" data-v="ev"`} data-id="${e.id}">${imgSlot(e.cover,null,'16/10')}<div class="pcb row" style="flex-wrap:nowrap">${stub(e.date)}<div><b>${esc(e.name)}</b><p class="s13 muted">${baht(e.att)} คน · ${esc(e.venue||'ยังไม่ระบุสถานที่')}</p></div></div></button>`).join('')}</div></section>`:''}
+  ${t.past.length?`<section><h2>อีเว้นท์ที่ผ่านมา</h2><div class="pcards">${t.past.map(p=>`<div class="pc">${imgSlot(p.img,null,'16/10')}<div class="pcb"><b>${esc(p.n)}</b><p class="s13 muted">${baht(p.p)} คน · สปอนเซอร์ ${esc(p.s)}</p></div></div>`).join('')}</div></section>`:''}
+  ${(t.gallery||[]).length?`<section><h2>บรรยากาศ</h2><div class="gal">${t.gallery.map(u=>`<div class="gi"><img src="${esc(img(u))}" alt=""></div>`).join('')}</div></section>`:''}
+  <section><h2>ทีมงาน</h2><div class="mg">${t.mem.map(m=>`<div class="mc"><div class="av" style="background:${m.c};width:40px;height:40px">${esc(m.n[0])}</div><b style="font-weight:500">${esc(m.n)}</b></div>`).join('')}</div></section>
+ </div><div class="pside">
+  <div class="card"><div class="facts">${fact('ก่อตั้ง',esc(t.founded)||'—')}${fact('สังกัด',esc(t.aff)||'—')}${fact('ผู้ร่วมงานเฉลี่ย',avg?baht(avg)+' คน':'—')}${fact('Instagram',baht(t.ig)+' คน')}${fact('TikTok',baht(t.tt)+' คน')}</div></div>
+  <div class="card"><h3 style="margin-bottom:8px">ช่องทางติดต่อ</h3>${crow('msg','LINE',null,t.line,false)}${crow('mail','อีเมล',null,t.email,false)}${crow('ig','Instagram',null,t.igh,false)}${crow('music','TikTok',null,t.tth,false)}${crow('fb','Facebook',null,t.fb,false)}${crow('globe','เว็บไซต์',null,t.web,false)}</div>
+ </div></div>`;
+}
+function previewView(){
+ document.body.style.overflow=S.pv?'hidden':'';
+ if(!S.pv){$('#pvw').innerHTML='';return}
+ const {k,id}=S.pv,x=k==='ev'?evById(id):S.teams.find(t=>t.id===id);
+ if(!x){S.pv=null;$('#pvw').innerHTML='';return}
+ const url=`meespon.app/${k==='ev'?'e':'t'}/${slug(x.name)}`;
+ $('#pvw').innerHTML=`<div class="pvw" role="dialog" aria-label="พรีวิว"><div class="pvbar">${(S.pvh||[]).length?`<button class="ib" data-a="pvBack" aria-label="ย้อนกลับ">${I('left')}</button>`:''}<span class="pill acc">${I('eye',12)}พรีวิว: หน้าที่คนอื่นเห็น</span><span class="pvurl">${I('globe',14)}${esc(url)}</span><button class="btn sec sm sp" data-a="pvClose">${I('x',14)}ปิดพรีวิว</button></div><div class="pvb"><div class="pvin">${k==='ev'?pubEvent(x):pubTeam(x)}</div></div></div>`;
+}
+
+/* ----- modals ----- */
+function modal(h){$('#modal').innerHTML=h?`<div class="md" data-a="closeM"><div class="mdp" role="dialog">${h}</div></div>`:'';const f=$('#modal input');if(f)f.focus()}
+function evModal(){const t=team();modal(`<h2>สร้างอีเว้นท์</h2><p class="s13 muted" style="margin:4px 0 20px">ใน ${esc(t.name)}</p><form id="evf"><label class="fl"><span>ชื่องาน</span><input name="n" required placeholder="เช่น Charity Run 2027"></label><div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><label class="fl"><span>วันที่</span><input type="date" name="d" required value="${day(30)}"></label><label class="fl"><span>ผู้ร่วมงานโดยประมาณ</span><input type="number" name="a" min="0" value="300"></label></div><div class="ro s13">${I('users',16)}<span style="flex:1">กลุ่มผู้ร่วมงาน: ${esc(t.aud)||'ยังไม่กำหนดในโปรไฟล์ทีม'}</span></div><div class="row" style="margin-top:20px"><button class="btn sec sp" type="button" data-a="closeM">ยกเลิก</button><button class="btn pri" type="submit">สร้าง</button></div></form>`)}
+function formModal(title,fields,id){modal(`<h2 style="margin-bottom:20px">${title}</h2><form id="${id}">${fields.map(f=>`<label class="fl"><span>${f[1]}</span><input name="${f[0]}" ${f[2]||''}></label>`).join('')}<div class="row"><button class="btn sec sp" type="button" data-a="closeM">ยกเลิก</button><button class="btn pri" type="submit">บันทึก</button></div></form>`)}
+
+/* ----- account helpers ----- */
+const acct=()=>S.accounts.find(a=>a.email===S.session)||null;
+const myTeams=()=>S.teams.filter(t=>t.mem.some(m=>m.email===S.session));
+const myRole=t=>{const m=t&&t.mem.find(x=>x.email===S.session);return m?m.r:''};
+const canEdit=t=>['owner','co'].includes(myRole(t));
+let ME='';
+function setMe(){const t=team(),m=t&&t.mem.find(x=>x.email===S.session);ME=m?m.n:''}
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+s.length}}
+const code6=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+const PUB=['home','for-sponsors','events','sponsors','login','signup','signup-sponsor','onboard','onboard-sponsor','mycompany','e','t'];
+const pubEvents=()=>S.events.filter(e=>{const t=teamOf(e);return t&&t.pub!==false&&e.pub!==false&&diff(e.date)>=0}).sort((a,b)=>a.date<b.date?-1:1);
+
+/* ----- site chrome ----- */
+function siteNav(on){
+ const a=acct(),L=[['home','สำหรับผู้จัดงาน'],['for-sponsors','สำหรับสปอนเซอร์'],['events','Event Discover'],['sponsors','Sponsor Discover']];
+ return `<header class="snav"><a class="sbrand" href="#home"><i>${I('plus',14)}</i>Meespon</a>
+ <nav>${L.map(([k,l])=>`<a href="#${k}" class="${on===k?'on':''}">${l}</a>`).join('')}</nav>
+ <div class="sact">${a?(a.kind==='sponsor'?`<a class="btn sec sm" href="#mycompany">${I('brief',14)}บริษัทของฉัน</a>`:`<a class="btn pri sm" href="#overview">${I('home',14)}ไปที่แอป</a>`)+`<button class="btn txt sm" data-a="logout">ออกจากระบบ</button>`:`<a class="btn txt sm" href="#login">เข้าสู่ระบบ</a><a class="btn pri sm" href="#signup">ลงทะเบียนฟรี</a>`}</div></header>`;
+}
+const sfoot=()=>`<footer class="sfoot"><div class="wrap row"><a class="sbrand" href="#home" style="font-size:16px"><i>${I('plus',12)}</i>Meespon</a><span>หาสปอนเซอร์ให้งานของคุณ</span><span class="sp">เวอร์ชันทดสอบ · ข้อมูลบริษัทและอีเว้นท์ที่ติดป้าย "ตัวอย่าง" เป็นข้อมูลสมมติ</span></div></footer>`;
+const benefit=(ic,k,d)=>`<div class="ben"><span class="bic">${I(ic,26)}</span><b>${k}</b><p>${d}</p></div>`;
+const ORG_BEN=[['search','หาเจอเร็ว','แนะนำบริษัทจากแท็กของงาน ไม่ต้องไล่ค้นทีละที่'],['phone','ติดต่อถูกคน','เห็นชื่อ เบอร์ และอีเมลของคนดูแลสปอนเซอร์ คัดลอกได้ในคลิกเดียว'],['file','ข้อเสนอพร้อมส่ง','ข้อมูลทีมและงานประกอบเป็น PDF ให้เอง กรอกแค่แพ็กเกจ'],['clock','ไม่ลืมตาม','ทุกดีลมีวันตามต่อ คิวบอกว่าวันนี้ต้องโทรหาใคร'],['users','ทั้งทีมเห็นตรงกัน','สถานะ ผู้รับผิดชอบ และบันทึกการคุยอยู่ที่เดียว'],['repeat','ส่งต่อรุ่นได้','ดีลและสปอนเซอร์ผูกกับทีม รุ่นน้องไม่ต้องเริ่มจากศูนย์']];
+const PUB_BEN=[['search','โดดเด่นในหน้าค้นหา','สปอนเซอร์ที่หางานแนวเดียวกับคุณจะเห็นอีเว้นท์ของทีมใน Event Discover'],['target','จับคู่กับสปอนเซอร์ที่ใช่','แท็กของงานช่วยให้บริษัทที่อยากเข้าถึงคนกลุ่มเดียวกันเจองานคุณก่อน'],['mega','ได้โปรโมตเพิ่ม','อีเว้นท์ที่เปิดสาธารณะมีสิทธิ์ถูกเลือกไปแนะนำบนโซเชียลของ Meespon']];
+const SP_BEN=[['target','เจอกลุ่มคนที่ใช่','ค้นอีเว้นท์ตามแท็ก อายุ และจำนวนคน ตรงกับกลุ่มที่แบรนด์อยากเข้าถึง'],['activity','เห็นตัวเลขก่อนตัดสินใจ','ทุกงานบอกอายุผู้ร่วมงาน จำนวนคน และความสนใจหลักชัดเจน'],['file','ข้อเสนอครบในหน้าเดียว','แพ็กเกจ สิ่งที่แบรนด์ได้ และผลงานที่ผ่านมาของทีมอยู่ครบ'],['msg','คุยกับทีมได้ตรง','เห็นผู้ประสานงานและช่องทางติดต่อของทีมผู้จัดทันที']];
+function mock(){
+ return `<div class="mock"><div class="mk"><div class="row" style="gap:10px;flex-wrap:nowrap"><div class="stub"><b>18</b><small>ธ.ค.</small></div><div style="flex:1"><b style="font-weight:600">Run for Fun 2026</b><p class="s13 muted">600 คน · วิ่ง 5K และ 10K</p></div><span class="pill ok">ตามแผน</span></div>
+ <p class="s13 muted" style="margin-top:16px">ได้แล้ว รวมมูลค่าสินค้า</p><div class="row" style="align-items:baseline;gap:6px"><b style="font-size:30px;font-weight:600">46,000</b><span class="muted s13">/ 50,000 บาท</span></div>
+ <div class="bar" style="margin:8px 0 16px;height:8px"><i style="width:92%"></i></div>
+ ${[['SD','#d98a1f','Sunny Drinks','deal','ตกลงแล้ว'],['RS','#141d3b','Runway Sport','talk','กำลังคุย'],['KK','#b8487c','Krub Krob Foods','sent','ส่งแล้ว รอตอบ'],['SU','#c46a24','StepUp Shoes','lost','ปฏิเสธ']].map(([i,c,n,k,l])=>`<div class="mkr"><span class="lg" style="background:${c};width:28px;height:28px;font-size:11px;border-radius:7px">${i}</span><span style="flex:1">${n}</span><span class="stp st-${k}"><span class="dot" style="background:currentColor"></span>${l}</span></div>`).join('')}</div>
+ <p class="mkl">ตัวอย่างหน้าจอ</p></div>`;
+}
+function vHome(){
+ return `${siteNav('home')}<main class="site">
+ <div class="wrap hero"><div><span class="badge">${I('checkc',14)}ใช้ฟรีช่วงทดสอบ</span><h1>หาสปอนเซอร์<br>ได้ง่ายขึ้น</h1><p class="lead">สำหรับทีมจัดงานและคอมมูนิตี้ ค้นหาบริษัทที่ใช่ ติดต่อถูกคน และติดตามทุกดีลกับทีมในที่เดียว</p>
+  <div class="row"><a class="btn pri lg2" href="#signup">เริ่มใช้ฟรี</a><a class="btn sec lg2" href="#events">ดูอีเว้นท์ทั้งหมด</a></div><p class="s13 muted" style="margin-top:12px">สมัครด้วยอีเมล ใช้เวลาไม่ถึง 2 นาที · <button class="btn txt sm skipb" data-a="skip" data-v="org" style="display:inline-flex">ลองใช้เลยโดยไม่ต้องสมัคร ${I('right',14)}</button></p></div>
+  <div>${mock()}</div></div>
+ <section class="sec2"><div class="wrap"><div class="sh2"><h2>ทุกอย่างที่ทีมต้องใช้ตอนหาสปอนเซอร์</h2><p>ตั้งแต่หาบริษัทจนส่งมอบของในวันงาน</p></div><div class="bens">${ORG_BEN.map(b=>benefit(...b)).join('')}</div></div></section>
+ <section class="sec2"><div class="wrap"><div class="sh2"><h2>เริ่มได้ใน 3 ขั้น</h2></div><div class="st3w">${[['userp','สมัครและสร้างทีม','ใส่ชื่อทีม ชื่อเล่น และแท็กว่าทีมจัดงานแนวไหน ชวนเพื่อนด้วยลิงก์เชิญ'],['cal','สร้างอีเว้นท์','ใส่วันที่ จำนวนคน อายุ และแท็ก ระบบแนะนำบริษัทที่ตรงให้ทันที'],['brief','ติดต่อและติดตาม','เพิ่มบริษัทเข้างาน ดาวน์โหลดข้อเสนอ โทรหรือส่งอีเมล แล้วบันทึกในคลิกเดียว']].map(([ic,h,p],i)=>`<div class="stc"><span class="n">${i+1}</span><span class="bic" style="width:44px;height:44px;border-radius:12px">${I(ic,22)}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+ <section class="sec2"><div class="wrap"><div class="sp2"><div><span class="badge">${I('brief',14)}สำหรับสปอนเซอร์</span><h2 style="font-size:30px">หาอีเว้นท์ที่ตรงกับแบรนด์</h2><p class="lead" style="font-size:16px">ดูอีเว้นท์ที่เปิดหาสปอนเซอร์ พร้อมตัวเลขผู้ร่วมงานและแพ็กเกจ ติดต่อทีมผู้จัดได้โดยตรง</p><div class="row"><a class="btn sec" href="#for-sponsors">ดูรายละเอียด</a><a class="btn txt" href="#events">ดู Event Discover ${I('right',14)}</a></div></div>
+  <div class="bens two">${SP_BEN.map(b=>benefit(...b)).join('')}</div></div></div></section>
+ <section class="wrap" style="padding:0 32px 72px"><div class="band"><div><h2>พร้อมหาสปอนเซอร์ให้งานถัดไปไหม</h2><p>สมัครฟรี สร้างทีม แล้วลองกับอีเว้นท์ตัวอย่างได้ทันที</p></div><a class="btn lg2" style="background:#fff;color:#141d3b" href="#signup">ลงทะเบียนฟรี</a></div></section>
+ </main>${sfoot()}`;
+}
+function vForSponsors(){
+ return `${siteNav('for-sponsors')}<main class="site">
+ <div class="dhero"><div class="wrap"><span class="badge" style="background:rgb(255 255 255/.12);color:#fff">${I('brief',14)}สำหรับสปอนเซอร์</span><h1 style="font-size:44px;margin-top:8px">เจอคนที่ใช่<br>ผ่านอีเว้นท์ที่ใช่</h1><p style="color:#c9d0ea;font-size:18px;margin:12px 0 24px;max-width:560px">อีเว้นท์จากทีมนิสิตและคอมมูนิตี้ที่กำลังหาสปอนเซอร์ ดูตัวเลข แพ็กเกจ และติดต่อทีมได้โดยตรง</p><div class="row"><a class="btn lg2" style="background:#fff;color:#141d3b" href="#events">ดูอีเว้นท์ทั้งหมด</a><a class="btn lg2" style="background:rgb(255 255 255/.12);color:#fff" href="#signup-sponsor">สมัครเป็นสปอนเซอร์</a></div></div></div>
+ <section class="sec2" style="border:0"><div class="wrap"><div class="sh2"><h2>ทำไมบริษัทใช้ Meespon</h2></div><div class="bens four">${SP_BEN.map(b=>benefit(...b)).join('')}</div></div></section>
+ <section class="sec2"><div class="wrap"><div class="sh2"><h2>อีเว้นท์ที่กำลังหาสปอนเซอร์</h2><p>${pubEvents().length} อีเว้นท์</p></div><div class="ecards">${pubEvents().slice(0,3).map(ecard).join('')}</div><div style="text-align:center;margin-top:24px"><a class="btn sec" href="#events">ดูทั้งหมด ${I('right',14)}</a></div></div></section>
+ </main>${sfoot()}`;
+}
+function ecard(e){const t=teamOf(e);return `<a class="ecard" href="#e-${e.id}">${imgSlot(e.cover,null,'16/9')}<div class="pcb"><div class="row" style="gap:10px;flex-wrap:nowrap">${stub(e.date)}<div><b>${esc(e.name)}</b><p class="s13 muted">${esc(t.name)}</p></div></div><div class="eflt"><span>${I('users',14)}${baht(e.att)} คน</span>${e.age?`<span>${I('user',14)}${esc(e.age)} ปี</span>`:''}${e.interest?`<span>${I('activity',14)}${esc(e.interest)}</span>`:''}</div></div></a>`}
+function erow(e){const t=teamOf(e);return `<a class="erow" href="#e-${e.id}">${imgSlot(e.cover,null,'16/10')}<div><div class="row" style="gap:8px"><b class="et">${esc(e.name)}</b>${e.sample?'<span class="pill">ตัวอย่าง</span>':''}</div><p class="s14 muted">${esc(t.name)} · ${fd(e.date)} ${pd(e.date).getFullYear()+543} · ${esc(e.venue||'—')}</p>
+ <div class="eflt"><span>${I('users',14)}<b>${baht(e.att)}</b> คน</span>${e.age?`<span>${I('user',14)}<b>${esc(e.age)}</b> ปี</span>`:''}${e.interest?`<span>${I('activity',14)}<b>${esc(e.interest)}</b></span>`:''}</div>
+ <div class="tags" style="margin-top:8px">${(e.tags||[]).map(x=>`<span class="pill ${S.df.tags.includes(x)?'acc':''}">#${esc(x)}</span>`).join('')}</div></div><span class="ego">${I('right',18)}</span></a>`}
+function tagPick(kind,sel){return `<div class="tpk"><button class="tpb" data-a="tpOpen" data-v="${kind}" aria-haspopup="true">${I('tag',16)}<span>${sel.length?sel.map(x=>'#'+esc(x)).join(' '):'ประเภทอีเว้นท์'}</span>${I('down',14)}</button>${S.tpo===kind?`<div class="tpop">${TAGS.map(x=>`<button class="chip ${sel.includes(x)?'on':''}" data-a="tpTog" data-v="${kind}" data-t="${x}">#${x}</button>`).join('')}<div class="row" style="width:100%;margin-top:8px"><button class="btn txt sm" data-a="tpClr" data-v="${kind}">ล้าง</button><button class="btn pri sm sp" data-a="tpOpen" data-v="">เสร็จ</button></div></div>`:''}</div>`}
+function promo(){const a=acct();return `<div class="promo"><div><h3 style="font-size:18px">ทีมจัดงาน? ให้สปอนเซอร์เจองานคุณ</h3><p class="s14 muted" style="margin:6px 0 14px">เปิดโปรไฟล์อีเว้นท์เป็นสาธารณะ บริษัทที่หางานแนวเดียวกันจะเห็นงานของคุณ</p><a class="btn pri sm" href="${a&&a.kind==='org'?'#overview':'#signup'}">${a&&a.kind==='org'?'ไปที่แอป':'ลงอีเว้นท์ฟรี'}</a></div><div class="pben">${PUB_BEN.map(([ic,k,d])=>`<div>${I(ic,22)}<b>${k}</b><p>${d}</p></div>`).join('')}</div></div>`}
+function vEvents(){
+ const f=S.df;let L=pubEvents().filter(e=>(!f.q||(e.name+teamOf(e).name+(e.desc||'')).toLowerCase().includes(f.q.toLowerCase()))&&(!f.tags.length||f.tags.some(x=>(e.tags||[]).includes(x)))&&(f.when==='all'||diff(e.date)<=Number(f.when))&&e.att>=f.att);
+ if(f.tags.length)L.sort((a,b)=>f.tags.filter(x=>b.tags.includes(x)).length-f.tags.filter(x=>a.tags.includes(x)).length);
+ const rad=(g,v,l)=>`<label><input type="radio" name="${g}" data-dfr="${g}" value="${v}" ${String(f[g])===String(v)?'checked':''}>${l}</label>`;
+ return `${siteNav('events')}<main class="site"><div class="dhero"><div class="wrap"><h1>ค้นหาอีเว้นท์ที่ใช่บน Meespon</h1><p style="color:#c9d0ea;margin-top:6px">อีเว้นท์ที่กำลังหาสปอนเซอร์ จากทีมนิสิตและคอมมูนิตี้</p>
+  <form class="dsearch" id="dsf"><div class="sb" style="flex:1;min-width:220px">${I('search',16)}<input name="q" value="${esc(f.q)}" placeholder="ค้นหาชื่ออีเว้นท์หรือทีม" aria-label="ค้นหาอีเว้นท์"></div>${tagPick('ev',f.tags)}<button class="btn pri" type="submit">ค้นหา</button></form></div></div>
+ <div class="wrap dlay"><div class="flt card" style="padding:16px">
+  <h3 style="margin-top:0">ช่วงเวลา</h3>${rad('when','all','ทั้งหมด')}${rad('when','30','ภายใน 30 วัน')}${rad('when','90','ภายใน 90 วัน')}
+  <h3>จำนวนผู้ร่วมงาน</h3>${rad('att',0,'ไม่จำกัด')}${rad('att',300,'300 คนขึ้นไป')}${rad('att',500,'500 คนขึ้นไป')}${rad('att',1000,'1,000 คนขึ้นไป')}
+  <h3>ประเภทอีเว้นท์</h3>${TAGS.map(x=>`<label><input type="checkbox" data-dft value="${x}" ${f.tags.includes(x)?'checked':''}>#${x}<em>${pubEvents().filter(e=>(e.tags||[]).includes(x)).length}</em></label>`).join('')}
+  <button class="btn txt sm" style="margin-top:12px" data-a="dfClr">${I('rotate',14)}รีเซ็ต</button></div>
+ <div><p class="s14 muted" style="margin-bottom:12px">แสดง ${L.length} อีเว้นท์</p><div class="grid" style="gap:12px">${L.slice(0,2).map(erow).join('')}${promo()}${L.slice(2).map(erow).join('')}</div>${L.length?'':'<p class="muted" style="padding:24px 0">ไม่พบอีเว้นท์ที่ตรงเงื่อนไข</p>'}</div></div></main>${sfoot()}`;
+}
+function vSponsorsPub(){
+ const f=S.sf,a=acct();
+ const L=S.cos.filter(c=>(!f.q||(c.name+c.cat+c.gives+c.wants).toLowerCase().includes(f.q.toLowerCase()))&&(!f.tags.length||f.tags.some(x=>(c.tags||[]).includes(x)))).sort((x,y)=>f.tags.filter(t=>(y.tags||[]).includes(t)).length-f.tags.filter(t=>(x.tags||[]).includes(t)).length);
+ return `${siteNav('sponsors')}<main class="site"><div class="dhero"><div class="wrap"><h1>ค้นหาสปอนเซอร์ที่ใช่</h1><p style="color:#c9d0ea;margin-top:6px">บริษัทที่เปิดรับการสนับสนุนอีเว้นท์ เรียงตามแนวงานที่สนใจ</p>
+  <form class="dsearch" id="ssf"><div class="sb" style="flex:1;min-width:220px">${I('search',16)}<input name="q" value="${esc(f.q)}" placeholder="ค้นหาชื่อบริษัทหรือสินค้า" aria-label="ค้นหาบริษัท"></div>${tagPick('sp',f.tags)}<button class="btn pri" type="submit">ค้นหา</button></form></div></div>
+ <div class="wrap" style="padding-top:24px;padding-bottom:48px"><div class="row" style="margin-bottom:12px"><p class="s14 muted">แสดง ${L.length} บริษัท · ข้อมูลตัวอย่าง</p>${a&&a.kind==='org'?`<a class="btn pri sm sp" href="#search">${I('search',14)}เปิดในแอปเพื่อเพิ่มเข้างาน</a>`:''}</div>
+ ${!a?`<div class="lockbar">${I('shield',18)}<span>สมัครฟรีเพื่อดูชื่อผู้ติดต่อ เบอร์ และอีเมลของบริษัท และเพิ่มบริษัทเข้าอีเว้นท์ของคุณ</span><a class="btn pri sm sp" href="#signup">ลงทะเบียนฟรี</a></div>`:''}
+ <div class="card">${L.map(c=>`<div class="co">${logo(c)}<div><h3>${esc(c.name)}${c.v?`<span class="pill ok">${I('shield',12)}ยืนยันโดยบริษัท</span>`:''}</h3><p class="d">${esc(c.gives)}</p><div class="tags">${(c.tags||[]).map(t=>`<span class="pill ${f.tags.includes(t)?'acc':''}">#${esc(t)}</span>`).join('')}</div><div class="tags" style="margin-top:6px"><span class="pill" style="background:none;padding:0">${I('tag',12)}${esc(c.cat)}</span><span class="pill" style="background:none;padding:0">${I('pin',12)}${esc(c.loc||'—')}</span><span class="pill" style="background:none;padding:0">${I('pkg',12)}${c.sup.map(esc).join(', ')||'—'}</span></div>
+  ${a?`<div class="tags" style="margin-top:8px"><span class="pill">${I('user',12)}${esc(c.cname||'—')}</span><span class="pill">${I('phone',12)}${esc(c.phone||'—')}</span><span class="pill">${I('mail',12)}${esc(c.email||'—')}</span></div>`:`<div class="blur" aria-hidden="true">คุณผู้ติดต่อ · 02-xxx-xxxx · contact@company</div>`}</div>
+  <div class="acts">${a&&a.kind==='org'?`<a class="btn sm sec" href="#company-${c.id}">ดูในแอป</a>`:a?'':`<a class="btn sm sec" href="#signup">${I('plus',14)}เพิ่มเข้างาน</a>`}</div></div>`).join('')||'<p class="muted">ไม่พบบริษัท</p>'}</div></div></main>${sfoot()}`;
+}
+function lockCard(msg){return `<div class="card lock">${I('shield',22)}<b>${msg}</b><p class="s13 muted">สมัครฟรี ใช้เวลาไม่ถึง 2 นาที</p><div class="row" style="justify-content:center"><a class="btn pri sm" href="#signup">ลงทะเบียนฟรี</a><a class="btn sec sm" href="#login">เข้าสู่ระบบ</a></div></div>`}
+function vPubE(){const e=evById(S.pid);if(!e||!teamOf(e))return vEvents();return `${siteNav('events')}<main class="site"><div class="wrap" style="padding-top:24px;padding-bottom:56px"><a class="btn txt sm" href="#events">${I('left',14)}Event Discover</a>${pubEvent(e,'site',!acct())}</div></main>${sfoot()}`}
+function vPubT(){const t=S.teams.find(x=>x.id===S.pid);if(!t)return vEvents();return `${siteNav('events')}<main class="site"><div class="wrap" style="padding-top:24px;padding-bottom:56px"><a class="btn txt sm" href="javascript:history.back()">${I('left',14)}ย้อนกลับ</a>${acct()?pubTeam(t,'site'):`<div class="phero" style="margin-top:16px">${logoBox(t,null,88)}<div><h1>${esc(t.name)}</h1><p class="ptag">${esc(t.type)}</p>${tagView(t.tags)}</div></div><div style="max-width:520px;margin:32px auto">${lockCard('สมัครฟรีเพื่อดูข้อมูลทีมผู้จัด ผลงาน และช่องทางติดต่อ')}</div>`}</div></main>${sfoot()}`}
+/* ----- auth ----- */
+const fi=(ic,name,type,ph,extra='')=>`<div class="fi">${I(ic,18)}<input name="${name}" type="${type}" placeholder="${ph}" ${extra} aria-label="${ph}">${type==='password'?`<button type="button" class="eye" data-a="eye" aria-label="แสดงรหัสผ่าน">${I('eye',18)}</button>`:''}</div>`;
+function vSignup(kind){
+ const sp=kind==='sponsor';
+ return `${siteNav('')}<main class="site"><div class="auth"><h1>สร้างบัญชี${sp?'สปอนเซอร์':''}</h1><p class="s14 center">เป็นสมาชิกอยู่แล้ว? <a href="#login">เข้าสู่ระบบ</a></p>
+ <a class="swk" href="#${sp?'signup':'signup-sponsor'}"><span class="bic" style="width:40px;height:40px;border-radius:10px">${I(sp?'users':'brief',18)}</span><span>${sp?'หากเป็นทีมจัดงาน':'หากเป็นบริษัทหรือสปอนเซอร์'} คลิก <u>ที่นี่</u></span></a>
+ <form id="suf" data-kind="${sp?'sponsor':'org'}" novalidate>
+  <label class="fl"><span>อีเมล*</span>${fi('mail','email','email','Email address','required autocomplete="email"')}</label>
+  <label class="fl"><span>รหัสผ่าน* (อย่างน้อย 8 ตัว)</span>${fi('lock','pw','password','รหัสผ่าน','required minlength="8" autocomplete="new-password"')}</label>
+  <label class="fl"><span>ยืนยันรหัสผ่าน*</span>${fi('lock','pw2','password','ยืนยันรหัสผ่าน','required autocomplete="new-password"')}</label>
+  <label class="chk s14"><input type="checkbox" name="ok">ฉันได้อ่านและยอมรับข้อตกลงและนโยบายความเป็นส่วนตัว</label>
+  <p class="err" id="suErr"></p>
+  <button class="btn pri big" type="submit">สร้างบัญชี</button></form>
+ <div class="or"><span>หรือ</span></div><button class="btn sec big" data-a="google"><span class="gg">G</span>สร้างบัญชีด้วย Google</button>
+ <div class="center" style="margin-top:16px"><button class="btn txt sm skipb" data-a="skip" data-v="${sp?'sponsor':'org'}">${I('right',14)}ข้าม ลองใช้เลยโดยไม่ต้องสมัคร</button></div><p class="s13 muted center" style="margin-top:8px">เวอร์ชันทดสอบ: บัญชีเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p></div></main>`;
+}
+function vLogin(){
+ return `${siteNav('')}<main class="site"><div class="auth"><h1>เข้าสู่ระบบ</h1><p class="s14 center">ยังไม่มีบัญชี? <a href="#signup">ลงทะเบียนฟรี</a></p>
+ <form id="lif" novalidate><label class="fl"><span>อีเมล*</span>${fi('mail','email','email','Email address','required autocomplete="email"')}</label>
+  <label class="fl"><span>รหัสผ่าน*</span>${fi('lock','pw','password','รหัสผ่าน','required autocomplete="current-password"')}</label>
+  <p style="text-align:end;margin:-8px 0 12px"><button type="button" class="btn txt sm" data-a="forgot">ลืมรหัสผ่าน?</button></p>
+  <p class="err" id="liErr"></p><button class="btn pri big" type="submit">เข้าสู่ระบบ</button></form>
+ <div class="or"><span>หรือ</span></div><button class="btn sec big" data-a="google"><span class="gg">G</span>เข้าสู่ระบบด้วย Google</button><div class="center" style="margin-top:16px"><button class="btn txt sm skipb" data-a="skip" data-v="org">${I('right',14)}ข้าม ลองใช้เลยโดยไม่ต้องสมัคร</button></div></div></main>`;
+}
+function vOnboard(){
+ const has=myTeams().length,pre=(S.join||'');
+ return `${siteNav('')}<main class="site"><div class="onb"><h1>${has?'เพิ่มทีม':'เริ่มต้นใช้งาน'}</h1><div class="row" style="margin:6px 0 24px"><p class="muted">สร้างทีมใหม่ หรือเข้าร่วมทีมเพื่อนด้วยลิงก์เชิญ</p><button class="btn sec sm sp" data-a="skipTeam">${I('right',14)}ข้าม ใช้ทีมทดลองไปก่อน</button></div>
+ <div class="card"><h2>เข้าร่วมทีม</h2><form id="jnf" class="grid" style="gap:12px;margin-top:12px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+  <label class="fl" style="margin:0"><span>ลิงก์เชิญ</span><input name="link" value="${esc(pre)}" placeholder="meespon.app/join/..." required></label>
+  <label class="fl" style="margin:0"><span>ชื่อเล่นที่ใช้ในทีม</span><input name="nick" placeholder="เช่น มิ้นท์" required></label>
+  <p class="err" id="jnErr" style="grid-column:1/-1;margin:0"></p><button class="btn sec" type="submit" style="grid-column:1/-1">เข้าร่วมทีม</button></form></div>
+ <div class="or"><span>หรือ</span></div>
+ <div class="card"><h2>สร้างทีมใหม่</h2><p class="s13 muted" style="margin:4px 0 16px">คุณจะเป็นเจ้าของทีม ตั้งผู้ดูแลร่วม หรือโอนสิทธิ์เจ้าของให้คนอื่นได้ภายหลัง</p>
+ <form id="ctf"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px"><label class="fl"><span>ชื่อทีม*</span><input name="name" required placeholder="เช่น ทีมจัดงานวิ่ง Good Events"></label><label class="fl"><span>ชื่อเล่นของคุณในทีม*</span><input name="nick" required placeholder="เช่น สตีฟ"></label></div>
+  <h3 class="sh" style="margin-top:4px">รายละเอียดทีม</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px"><label class="fl"><span>ประเภททีม</span><input name="type" placeholder="เช่น ทีมจัดงานวิ่ง ค่าย คอนเสิร์ต"></label><label class="fl"><span>สังกัด</span><input name="aff" placeholder="เช่น คณะ มหาวิทยาลัย หรือคอมมูนิตี้อิสระ"></label></div>
+  <label class="fl"><span>เกี่ยวกับทีม</span><textarea name="desc" placeholder="ทีมนี้จัดงานแบบไหน ใครมางานบ้าง"></textarea></label>
+  <div class="fl"><span>ทีมนี้จัดงานแนวไหน (ใช้แนะนำสปอนเซอร์)</span><div class="chips">${TAGS.map(x=>`<label class="chip"><input type="checkbox" name="tags" value="${x}" hidden>#${x}</label>`).join('')}</div></div>
+  <label class="chk s14" style="margin:8px 0 16px"><input type="checkbox" name="pub" checked>แสดงทีมและอีเว้นท์ในหน้า Event Discover ให้สปอนเซอร์เห็น</label>
+  <p class="err" id="ctErr"></p><button class="btn pri big" type="submit">สร้างทีม</button></form></div>
+ <section style="padding:56px 0 16px"><div class="sh2"><h2 style="font-size:24px">ไม่ได้เข้าเว็บตลอดเวลา แต่ก็ไม่อยากพลาดสปอนเซอร์ดี ๆ</h2><p>เปิดทีมเป็นสาธารณะ บริษัทที่กำลังหาอีเว้นท์จะเจอคุณได้แม้คุณยังไม่ได้ติดต่อไป</p></div><div class="bens">${PUB_BEN.map(b=>benefit(...b)).join('')}</div></section>
+ </div></main>${sfoot()}`;
+}
+function vOnboardCo(){
+ return `${siteNav('')}<main class="site"><div class="onb"><h1>ข้อมูลบริษัท</h1><div class="row" style="margin:6px 0 24px"><p class="muted">ทีมจัดงานจะเห็นข้อมูลนี้ในหน้า Sponsor Discover</p><a class="btn sec sm sp" href="#events">${I('right',14)}ข้าม ไปดูอีเว้นท์ก่อน</a></div>
+ <div class="card"><form id="cof"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">
+  <label class="fl"><span>ชื่อบริษัทหรือแบรนด์*</span><input name="name" required></label><label class="fl"><span>หมวดสินค้า</span><select name="cat">${CATS.map(x=>`<option>${x}</option>`).join('')}<option>อื่น ๆ</option></select></label>
+  <label class="fl"><span>ที่ตั้ง</span><select name="loc">${LOCS.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="fl"><span>สนับสนุนเป็น</span><select name="sup">${SUPS.map(x=>`<option>${x}</option>`).join('')}</select></label></div>
+  <label class="fl"><span>สนับสนุนอะไรได้บ้าง</span><input name="gives" placeholder="เช่น เครื่องดื่มแจก 500 ขวดต่องาน"></label>
+  <label class="fl"><span>อยากเข้าถึงใคร</span><input name="wants" placeholder="เช่น นิสิตนักศึกษา อายุ 18–25"></label>
+  <div class="fl"><span>สนใจงานแนวไหน</span><div class="chips">${TAGS.map(x=>`<label class="chip"><input type="checkbox" name="tags" value="${x}" hidden>#${x}</label>`).join('')}</div></div>
+  <h3 class="sh">ผู้ติดต่อ</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px"><label class="fl"><span>ชื่อ</span><input name="cname"></label><label class="fl"><span>ตำแหน่ง</span><input name="crole"></label><label class="fl"><span>เบอร์โทร</span><input name="phone" type="tel"></label><label class="fl"><span>อีเมล</span><input name="cemail" type="email" value="${esc(S.session||'')}"></label></div>
+  <button class="btn pri big" type="submit">บันทึกและดูอีเว้นท์</button></form></div></div></main>${sfoot()}`;
+}
+function vMyCompany(){
+ const a=acct(),c=a&&co(a.coId);if(!c)return vOnboardCo();
+ return `${siteNav('')}<main class="site"><div class="wrap" style="padding-top:32px;padding-bottom:56px"><div class="ph" style="align-items:center">${logo(c,56)}<div style="flex:1"><h1>${esc(c.name)}</h1><p>${esc(c.cat)} · ${esc(c.loc)}</p></div><a class="btn pri" href="#events">${I('search',16)}หาอีเว้นท์</a></div>
+ <div class="pg2"><div class="card"><div class="info">${I('pkg')}<div><b>สนับสนุนอะไรได้</b>${esc(c.gives)||'—'}</div></div><div class="info">${I('target')}<div><b>อยากเข้าถึงใคร</b>${esc(c.wants)||'—'}</div></div><div class="info">${I('tag')}<div><b>สนใจงานแนว</b>${tagView(c.tags)}</div></div></div>
+ <div class="card"><h2 style="margin-bottom:8px">ข้อมูลติดต่อ</h2>${crow('user','ชื่อ',null,c.cname,false)}${crow('phone','โทร',null,c.phone,false)}${crow('mail','อีเมล',null,c.email,false)}<p class="s13 muted" style="margin-top:8px">ทีมจัดงานที่เข้าสู่ระบบจะเห็นข้อมูลนี้</p></div></div></div></main>${sfoot()}`;
+}
+function renderSite(){
+ const v=S.view,F={home:vHome,'for-sponsors':vForSponsors,events:vEvents,sponsors:vSponsorsPub,login:vLogin,signup:()=>vSignup('org'),'signup-sponsor':()=>vSignup('sponsor'),onboard:vOnboard,'onboard-sponsor':vOnboardCo,mycompany:vMyCompany,e:vPubE,t:vPubT}[v]||vHome;
+ $('#site').innerHTML=F();
+}
+
+/* ----- render ----- */
+function render(){
+ const site=PUB.includes(S.view);
+ $('#site').style.display=site?'':'none';$('#appShell').style.display=site?'none':'';
+ if(site){S.deal=null;S.pv=null;renderSite();drawer();previewView();const h=S.view==='e'||S.view==='t'?S.view+'-'+S.pid:S.view;if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);save();return}
+ if(!S.team||!myTeams().some(t=>t.id===S.team))S.team=(myTeams()[0]||{}).id;
+ setMe();
+ if(S.view==='event'&&(!ev()||ev().team!==S.team))S.view='overview';
+ if(S.view==='company'&&!co(S.co))S.view='search';
+ side();
+ $('#main').innerHTML={overview:vOverview,event:vEvent,search:vSearch,company:vCompany,team:vTeam}[S.view]();
+ drawer();previewView();
+ document.body.classList.add('nonotes');
+ const h=S.view==='event'?'event-'+S.ev+'-'+S.tab:S.view==='company'?'company-'+S.co:S.view;
+ if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h);
+ save();
+}
+function fromHash(){
+ const raw=location.hash.slice(1),h=raw.split('-'),a=acct();
+ let v='home';
+ if(h[0]==='event'&&S.events.some(e=>e.id===h[1])){v='event';S.ev=h[1];S.tab=['deals','prop','info'].includes(h[h.length-1])?h[h.length-1]:'deals';const e=evById(S.ev);S.team=e.team}
+ else if(h[0]==='company'&&co(h[1])){v='company';S.co=h[1]}
+ else if(['overview','search','team'].includes(raw))v=raw;
+ else if((h[0]==='e'||h[0]==='t')&&h.length>1){v=h[0];S.pid=raw.slice(2)}
+ else if(PUB.includes(raw))v=raw;
+ else if(!raw&&a)v=a.kind==='sponsor'?'events':(myTeams().length?'overview':'onboard');
+ const app=!PUB.includes(v);
+ if(app&&!a){S.next=raw;v='login'}
+ else if(app&&a.kind==='sponsor')v='events';
+ else if(app&&!myTeams().length)v='onboard';
+ if(v==='event'&&!myTeams().some(t=>t.id===S.team))v='overview';
+ if((v==='onboard'||v==='mycompany'||v==='onboard-sponsor')&&!a)v='login';
+ if((v==='login'||v==='signup'||v==='signup-sponsor')&&a)v=a.kind==='sponsor'?'events':(myTeams().length?'overview':'onboard');
+ S.view=v;
+}
+function go(h){if(location.hash.slice(1)===h){fromHash();render()}else location.hash=h}
+function setField(path,val,el){
+ const [o,a,b]=path.split('.');if(el.type==='date'&&!val&&o==='ev')return;const v=el.type==='number'?Number(val):val;
+ if(o==='ev')ev()[a]=v;else if(o==='team')team()[a]=v;else if(o==='tier')S.props[S.ev].tiers[+a][b]=v;else if(o==='prop')S.props[S.ev][a]=v;else if(o==='deal')dl(S.deal)[a]=v;else if(o==='dl')dl(a)[b]=v;
+}
+function addDeal(eid,cid,o){if(S.deals.some(d=>d.ev===eid&&d.co===cid))return null;const d=nd(eid,cid,o);S.deals.push(d);return d}
+
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.dataset.f){setField(el.dataset.f,el.value,el);save();
+  if(S.view==='event'&&S.tab==='prop'&&!S.deal){const E=ev();$('#pv').innerHTML=paper(E);$('#rdy').innerHTML=readyBox(E)}}
+ if(el.matches('[data-q]')){S.f.q=el.value;const p=el.selectionStart;render();const n=$('[data-q]');n.focus();n.setSelectionRange(p,p)}
+});
+document.addEventListener('change',e=>{
+ const el=e.target,id=el.dataset.id;
+ if(el.dataset.f&&(el.type==='date'||el.type==='number'||el.tagName==='SELECT'||/name$/.test(el.dataset.f)))render();
+ if(el.dataset.up){const fs=[...el.files],path=el.dataset.up;if(!fs.length)return;Promise.all(fs.map(f=>readImg(f,/logo$/.test(path)?400:1200))).then(us=>{us.forEach(u=>setImg(path,u));render();toast(us.length>1?`เพิ่ม ${us.length} รูปแล้ว`:'เพิ่มรูปแล้ว')}).catch(()=>toast('เปิดไฟล์รูปนี้ไม่ได้'))}
+ if(el.dataset.dd){const d=dl(id),k=el.dataset.dd,old=d[k];d[k]=el.value;
+  if(k==='s'&&old!==el.value){act(d.ev,`${co(d.co).name}: ${stOf(old).t} → ${stOf(el.value).t}`);if(['deal','done','lost'].includes(el.value))d.fu=''}
+  if(k==='own'&&el.value)act(d.ev,`มอบหมาย ${co(d.co).name} ให้${el.value}`);render()}
+ if(el.dataset.fl){const L=S.f[el.dataset.fl];el.checked?L.push(el.value):L.splice(L.indexOf(el.value),1);render()}
+ if(el.matches('[data-ver]')){S.f.ver=el.checked;render()}
+ if(el.matches('[data-shadd]')){S.f.showAdded=el.checked;render()}
+ if(el.matches('[data-tgt]')){S.tgt=el.value;S.sel=[];render()}
+ if(el.dataset.sel){el.checked?S.sel.push(el.dataset.sel):S.sel=S.sel.filter(x=>x!==el.dataset.sel);render()}
+ if(el.dataset.mr){const t=team(),m=t.mem[+el.dataset.mr];if(el.value==='owner'){S.xfer=+el.dataset.mr;modal(`<h2>โอนสิทธิ์เจ้าของทีม</h2><p class="s14" style="margin:12px 0 20px">ให้ ${esc(m.n)} เป็นเจ้าของ ${esc(t.name)} แทนคุณ คุณจะเปลี่ยนเป็นผู้ดูแลร่วม</p><div class="row"><button class="btn sec sp" data-a="closeM">ยกเลิก</button><button class="btn pri" data-a="xferOk">โอนสิทธิ์</button></div>`);el.value=m.r;return}m.r=el.value;render()}
+ if(el.matches('[data-pubt]')){team().pub=el.checked;render();toast(el.checked?'ทีมแสดงใน Event Discover แล้ว':'ซ่อนทีมจาก Event Discover แล้ว')}
+ if(el.matches('[data-pube]')){ev().pub=el.checked;render();toast(el.checked?'อีเว้นท์แสดงใน Event Discover แล้ว':'ซ่อนอีเว้นท์แล้ว')}
+ if(el.dataset.dfr){S.df[el.dataset.dfr]=el.dataset.dfr==='att'?Number(el.value):el.value;render()}
+ if(el.matches('[data-dft]')){const L=S.df.tags;el.checked?L.push(el.value):L.splice(L.indexOf(el.value),1);render()}
+ if(el.dataset.chk){const d=dl(S.deal);d.chk=d.chk||[];d.chk[+el.dataset.chk]=el.checked;
+  if(d.chk.filter(Boolean).length===DELIV.length&&d.s==='deal'){d.s='done';act(d.ev,`${co(d.co).name} ส่งมอบครบ`);toast('ส่งมอบครบแล้ว ย้ายสถานะให้แล้ว')}render()}
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=new FormData(e.target),id=e.target.id;
+ const err=(i,m)=>{const x=$('#'+i);if(x)x.textContent=m};
+ if(id==='suf'){const em=String(f.get('email')||'').trim().toLowerCase(),pw=String(f.get('pw')||''),kind=e.target.dataset.kind;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err('suErr','กรอกอีเมลให้ถูกต้อง');if(pw.length<8)return err('suErr','รหัสผ่านต้องมีอย่างน้อย 8 ตัว');if(pw!==f.get('pw2'))return err('suErr','รหัสผ่านสองช่องไม่ตรงกัน');if(!f.get('ok'))return err('suErr','กรุณายอมรับข้อตกลงก่อนสร้างบัญชี');if(S.accounts.some(a=>a.email===em))return err('suErr','อีเมลนี้มีบัญชีแล้ว ลองเข้าสู่ระบบ');
+  S.accounts.push({email:em,h:await hash(em+pw),kind,coId:null});S.session=em;save();go(kind==='sponsor'?'onboard-sponsor':'onboard');return}
+ if(id==='lif'){const em=String(f.get('email')||'').trim().toLowerCase(),a=S.accounts.find(x=>x.email===em);if(!a||a.h!==await hash(em+f.get('pw')))return err('liErr','อีเมลหรือรหัสผ่านไม่ถูกต้อง');S.session=em;save();const n=S.next;S.next=null;go(n||(a.kind==='sponsor'?'events':(myTeams().length?'overview':'onboard')));return}
+ if(id==='ctf'){const name=String(f.get('name')).trim(),nick=String(f.get('nick')).trim();if(!name||!nick)return err('ctErr','กรอกชื่อทีมและชื่อเล่น');const tid='t'+Date.now().toString(36);
+  S.teams.push({id:tid,name,ini:name.replace(/[^A-Za-z0-9ก-๙]/g,'').slice(0,2).toUpperCase()||'T',col:['#2f4fd8','#c8432e','#1a7f57','#7a5bc4','#d98a1f'][S.teams.length%5],type:String(f.get('type')||''),aff:String(f.get('aff')||''),affV:false,desc:String(f.get('desc')||''),ig:0,tt:0,aud:'',logo:'',founded:String(new Date().getFullYear()+543),igh:'',tth:'',fb:'',line:'',web:'',email:S.session,gallery:[],tags:f.getAll('tags'),past:[],mem:[{n:nick,r:'owner',c:'#2f4fd8',email:S.session}],pub:!!f.get('pub'),code:code6()});
+  addSample(tid,nick);S.team=tid;save();go('overview');toast('สร้างทีมแล้ว ลองกดดูอีเว้นท์ตัวอย่างได้เลย');return}
+ if(id==='jnf'){const c=String(f.get('link')).trim().split('/').pop().toUpperCase(),nick=String(f.get('nick')).trim(),t=S.teams.find(x=>x.code===c&&!x.demo);if(!t)return err('jnErr','ไม่พบทีมจากลิงก์นี้ ตรวจลิงก์อีกครั้ง (เวอร์ชันทดสอบใช้ได้กับทีมที่สร้างในเบราว์เซอร์นี้)');if(t.mem.some(m=>m.email===S.session))return err('jnErr','คุณอยู่ในทีมนี้แล้ว');t.mem.push({n:nick,r:'mem',c:'#1a7f57',email:S.session});S.team=t.id;S.join=null;save();go('overview');toast('เข้าร่วม '+t.name+' แล้ว');return}
+ if(id==='cof'){const cid='c'+Date.now().toString(36),n=String(f.get('name')).trim();S.cos.push({id:cid,name:n,ini:n.slice(0,2).toUpperCase(),col:'#2f4fd8',cat:f.get('cat'),sup:[f.get('sup')],v:false,resp:'–',wants:f.get('wants')||'',gives:f.get('gives')||'',need:'',about:'',past:[],tags:f.getAll('tags'),loc:f.get('loc'),cname:f.get('cname')||'',crole:f.get('crole')||'',phone:f.get('phone')||'',email:f.get('cemail')||'',line:'',web:'',owner:S.session});acct().coId=cid;save();go('events');toast('บันทึกข้อมูลบริษัทแล้ว');return}
+ if(id==='dsf'){S.df.q=String(f.get('q')||'');S.tpo=null;render();return}
+ if(id==='ssf'){S.sf.q=String(f.get('q')||'');S.tpo=null;render();return}
+ if(id==='evf'){const nid='e'+Date.now();S.events.push({id:nid,team:S.team,name:f.get('n'),date:f.get('d'),venue:'',att:Number(f.get('a')),fmt:'',goal:20000,audMode:'team',aud:'',desc:'',cover:'',contact:ME,reg:'',gallery:[],age:'',interest:'',inote:'',tags:[...(team().tags||[])],pub:true});S.props[nid]={tiers:[],note:''};act(nid,'สร้างอีเว้นท์');modal();S.view='event';S.ev=nid;S.tab='deals';S.tgt=nid;render();toast('สร้างแล้ว ขั้นต่อไป: หาบริษัทเพิ่ม')}
+ if(id==='pastf'){team().past.push({n:f.get('n'),p:Number(f.get('p'))||0,s:f.get('s')||'—'});modal();render()}
+  if(id==='teamf'){const nid='t'+Date.now(),n=f.get('n');S.teams.push({id:nid,name:n,ini:n.slice(0,2).toUpperCase(),col:'#1a7f57',type:'',aff:'',affV:false,desc:'',ig:0,tt:0,aud:'',logo:'',founded:'',igh:'',tth:'',fb:'',line:'',web:'',email:'',gallery:[],tags:[],past:[],mem:[{n:ME,r:'owner',c:'#c8432e'}]});S.team=nid;modal();S.view='team';render()}
+ if(id==='manf'){const n=f.get('n');const c={id:'c'+Date.now(),name:n,ini:n.slice(0,2).toUpperCase(),col:'#7d859c',cat:f.get('c')||'อื่นๆ',sup:[],v:false,resp:'–',wants:'',gives:'เพิ่มเองโดยทีม',need:'',about:'บริษัทที่ทีมเพิ่มเอง ยังไม่อยู่ในฐานข้อมูล Meespon',past:[],tags:[],loc:'',cname:f.get('cn')||'',crole:'',phone:f.get('ph')||'',email:f.get('em')||'',line:'',web:''};S.cos.push(c);addDeal(S.ev,c.id);modal();render()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(S.pv){S.pv=null;S.pvh=[];render()}else if($('#modal').innerHTML)modal();else if(S.deal){S.deal=null;render()}}
+ if(e.key==='Enter'&&e.target.matches('.evc')){e.target.click()}
+ if(e.key==='Enter'&&e.target.matches('[data-tagin]')){e.preventDefault();const k=e.target.dataset.tagin,v=e.target.value.trim().replace(/^#/,'');if(!v)return;const T=k==='team'?team():ev();T.tags=T.tags||[];if(!T.tags.includes(v))T.tags.push(v);render();const n=document.querySelector(`[data-tagin="${k}"]`);if(n)n.focus()}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b){if(S.tpo&&!e.target.closest('.tpk')){S.tpo=null;render()}return}
+ if(b.matches('.dw,.md')&&b!==e.target)return;
+ if(b.matches('.evc')&&e.target.closest('button'))return;
+ if(b.matches('.rowc')&&e.target.closest('select,input,textarea,label,a,button'))return;
+ const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id;if(S.tpo&&a!=='tpOpen'&&a!=='tpTog'&&a!=='tpClr'&&!b.closest('.tpk'))S.tpo=null;
+ if(a!=='swOpen')S.swo=false;
+ document.body.classList.remove('navopen');
+ switch(a){
+  case 'menu':document.body.classList.add('navopen');return;
+  case 'go':S.view=v;S.deal=null;S.edit=null;break;
+  case 'editT':S.edit=S.edit===v?null:v;break;
+  case 'jump':{const t=document.getElementById(v);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  case 'openEvP':S.view='event';S.ev=id;S.tab='info';S.edit=null;break;
+  case 'delImg':{const [o,a,i]=v.split('.');(o==='team'?team():ev())[a].splice(+i,1);break}
+  case 'swOpen':S.swo=!S.swo;break;
+  case 'swTeam':S.team=id;S.view='overview';S.sel=[];S.stf='all';S.tgt=null;break;
+  case 'newTeam':formModal('สร้างทีมใหม่',[['n','ชื่อทีม','required']],'teamf');side();return;
+  case 'openEv':S.view='event';S.ev=id;S.tab='deals';S.stf='all';S.deal=null;S.edit=null;break;
+  case 'findFor':S.tgt=id;S.view='search';S.sel=[];break;
+  case 'tab':S.tab=v;S.view='event';S.deal=null;S.edit=null;break;
+  case 'stf':S.stf=v;break;
+  case 'sort':S.sort=S.sort.k===v?{k:v,d:-S.sort.d}:{k:v,d:1};break;
+  case 'qf':S.qf=v;break;
+  case 'newEv':evModal();return;
+  case 'openDeal':S.deal=id;S.ev=dl(id).ev;break;
+  case 'closeDeal':S.deal=null;break;
+  case 'openCo':S.view='company';S.co=id;S.deal=null;break;
+  case 'contacted':{const before=snap(),d=dl(S.deal);d.s='sent';d.fu=day(3);d.log=[{d:day(0),t:'ติดต่อครั้งแรก'}].concat(d.log||[]);if(!d.own)d.own=ME;act(d.ev,`${ME}ติดต่อ ${co(d.co).name}`);toast(`บันทึกแล้ว จะเตือนให้ตาม ${co(d.co).name} ในอีก 3 วัน`,()=>{S=JSON.parse(before)});break}
+  case 'followed':{const before=snap(),d=dl(id||S.deal);d.fu=day(3);d.log=[{d:day(0),t:'ตามแล้ว'}].concat(d.log||[]);act(d.ev,`ตาม ${co(d.co).name}`);toast(`บันทึกว่าตาม ${co(d.co).name} แล้ว เลื่อนวันตามไป ${fd(d.fu)}`,()=>{S=JSON.parse(before)});break}
+  case 'logAdd':{const d=dl(S.deal);if(!(d.draft||'').trim()){toast('พิมพ์สิ่งที่คุยก่อนบันทึก');return}d.log=[{d:day(0),t:d.draft.trim()}].concat(d.log||[]);d.draft='';break}
+  case 'copy':copyText(v,'คัดลอกแล้ว');return;
+  case 'dlProp':dlProp(S.deal?evById(dl(S.deal).ev):ev());return;
+  case 'clrF':S.f=Object.assign(S.f,{q:'',cats:[],sups:[],locs:[],ver:false});break;
+  case 'editTags':S.view='event';S.ev=id;S.tab='info';S.edit='ev';S.deal=null;break;
+  case 'tagAdd':{const T=v==='team'?team():ev();T.tags=T.tags||[];if(!T.tags.includes(b.dataset.t))T.tags.push(b.dataset.t);break}
+  case 'tagDel':{const T=v==='team'?team():ev();T.tags.splice(+b.dataset.i,1);break}
+  case 'tedit':S.tedit=!S.tedit;break;
+  case 'pv':if(S.pv)S.pvh=(S.pvh||[]).concat([S.pv]);S.pv={k:v,id};break;
+  case 'pvBack':S.pv=(S.pvh||[]).pop()||null;break;
+  case 'pvClose':S.pv=null;S.pvh=[];break;
+  case 'skip':{const em=v==='sponsor'?'guest-sponsor@meespon.demo':'guest@meespon.demo';let a=S.accounts.find(x=>x.email===em);if(!a){a={email:em,h:'',kind:v==='sponsor'?'sponsor':'org',coId:null,guest:true};S.accounts.push(a)}S.session=em;
+   if(a.kind==='org'&&!myTeams().length)demoTeam();save();go(a.kind==='sponsor'?'events':'overview');toast('โหมดทดลอง: ลองกดได้ทุกอย่าง สมัครจริงเมื่อพร้อม');return}
+  case 'skipTeam':demoTeam();save();go('overview');toast('สร้างทีมทดลองแล้ว เปลี่ยนชื่อได้ที่โปรไฟล์ทีม');return;
+  case 'logout':S.session=null;S.team=null;save();modal();go('home');return;
+  case 'google':toast('การเข้าสู่ระบบด้วย Google ยังไม่เปิดในเวอร์ชันทดสอบ ใช้อีเมลแทนได้เลย');return;
+  case 'forgot':toast('ยังรีเซ็ตรหัสผ่านไม่ได้ในเวอร์ชันทดสอบ');return;
+  case 'eye':{const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password';return}
+  case 'tpOpen':S.tpo=v||null;break;
+  case 'tpTog':{const L=v==='ev'?S.df.tags:S.sf.tags,t=b.dataset.t;L.includes(t)?L.splice(L.indexOf(t),1):L.push(t);break}
+  case 'tpClr':(v==='ev'?S.df:S.sf).tags=[];break;
+  case 'dfClr':S.df={q:'',tags:[],when:'all',att:0};break;
+  case 'goT':go('t-'+id);return;
+  case 'goE':go('e-'+id);return;
+  case 'invite':{const t=team(),l='meespon.app/join/'+t.code;modal(`<h2>เชิญเข้าทีม</h2><p class="s14 muted" style="margin:6px 0 16px">ส่งลิงก์นี้ให้เพื่อน เขาสมัครแล้ววางลิงก์ในหน้า "เข้าร่วมทีม" พร้อมตั้งชื่อเล่น จะเข้ามาเป็นลูกทีม</p><div class="ro" style="align-items:center"><span style="flex:1;font-weight:500">${esc(l)}</span><button class="btn sec sm" data-a="copy" data-v="${esc(l)}">${I('copy',14)}คัดลอก</button></div><p class="s13 muted" style="margin-top:12px">เวอร์ชันทดสอบ: ลิงก์ใช้ได้เมื่อเพื่อนสมัครในเบราว์เซอร์เดียวกัน</p><div class="row" style="margin-top:16px"><button class="btn pri sp" data-a="closeM">เสร็จ</button></div>`);return}
+  case 'xferOk':{const t=team(),m=t.mem[S.xfer],me=t.mem.find(x=>x.email===S.session);m.r='owner';me.r='co';modal();toast(m.n+' เป็นเจ้าของทีมแล้ว');break}
+  case 'delEv':modal(`<h2>ลบ ${esc(ev().name)}</h2><p class="s14" style="margin:12px 0 20px">ดีล ข้อเสนอ และบันทึกทั้งหมดของอีเว้นท์นี้จะหายไป กู้คืนไม่ได้</p><div class="row"><button class="btn sec sp" data-a="closeM">ยกเลิก</button><button class="btn pri" style="background:var(--bad)" data-a="delEvOk">ลบอีเว้นท์</button></div>`);return;
+  case 'delEvOk':{const id2=S.ev;S.events=S.events.filter(x=>x.id!==id2);S.deals=S.deals.filter(x=>x.ev!==id2);S.acts=S.acts.filter(x=>x.ev!==id2);delete S.props[id2];modal();S.view='overview';toast('ลบอีเว้นท์แล้ว');break}
+  case 'claim':{const before=snap(),d=dl(id);d.own=ME;act(d.ev,`${ME}รับดูแล ${co(d.co).name}`);toast(`คุณดูแล ${co(d.co).name} แล้ว`,()=>{S=JSON.parse(before)});break}
+  case 'closeWon':{const d=dl(S.deal);if(!d.val){const p=(S.props[d.ev]||{tiers:[]}).tiers[0];const m=p&&String(p.ask).replace(/,/g,'').match(/\d{3,}/);d.val=m?Number(m[0]):0}act(d.ev,`${co(d.co).name}: ตกลงแล้ว`);d.s='deal';d.fu='';d.log=[{d:day(0),t:'ตกลงแล้ว '+baht(d.val)+' บาท'}].concat(d.log||[]);toast(`ปิดดีล ${co(d.co).name} แล้ว ${baht(d.val)} บาท`);break}
+  case 'setS':{const d=dl(S.deal);act(d.ev,`${co(d.co).name}: ${stOf(d.s).t} → ${stOf(v).t}`);d.s=v;if(['deal','done','lost'].includes(v))d.fu='';break}
+  case 'aud':ev().audMode=v;break;
+  case 'addTier':S.props[S.ev].tiers.push({n:'',ask:'',get:''});break;
+  case 'useTpl':S.props[S.ev].tiers=JSON.parse(JSON.stringify(TPL));toast('ใส่แม่แบบแล้ว แก้ตัวเลขให้ตรงงานได้เลย');break;
+  case 'delTier':S.props[S.ev].tiers.splice(+b.dataset.i,1);break;
+  case 'addPast':formModal('เพิ่มผลงาน',[['n','ชื่องาน','required'],['p','จำนวนผู้ร่วมงาน','type="number" min="0"'],['s','สปอนเซอร์ที่เคยได้','']],'pastf');return;
+  case 'delPast':team().past.splice(+b.dataset.i,1);break;
+  case 'addMem':formModal('เชิญสมาชิก',[['n','ชื่อเล่น','required'],['m','อีเมล','type="email"']],'memf');return;
+  case 'addManual':formModal('เพิ่มบริษัทเอง',[['n','ชื่อบริษัท','required'],['c','หมวดสินค้า',''],['cn','ชื่อผู้ติดต่อ',''],['ph','เบอร์โทร','type="tel"'],['em','อีเมล','type="email"']],'manf');return;
+  case 'quickAdd':{const T=tgtEv();if(!T){evModal();return}const before=snap();addDeal(T.id,id);act(T.id,`เพิ่ม ${co(id).name} เข้างาน`);toast(`เพิ่ม ${co(id).name} เข้า ${T.name} แล้ว`,()=>{S=JSON.parse(before)});break}
+  case 'bulkAdd':{const T=tgtEv(),before=snap();let n=0;S.sel.forEach(c=>{if(addDeal(T.id,c))n++});act(T.id,`เพิ่ม ${n} บริษัทเข้างาน`);S.sel=[];toast(`เพิ่ม ${n} บริษัทเข้า ${T.name} แล้ว`,()=>{S=JSON.parse(before)});break}
+  case 'reinvite':{const T=evById(b.dataset.e),before=snap();addDeal(T.id,id,{own:ME,pitch:`ขอบคุณที่เคยสนับสนุน ${team().name} ครับ ปีนี้มีงาน ${T.name} อยากชวนกลับมาอีกครั้ง`});act(T.id,`ชวน ${co(id).name} กลับมา`);toast(`ชวน ${co(id).name} เข้า ${T.name} แล้ว อยู่ในคิวของคุณ`,()=>{S=JSON.parse(before)});break}
+  case 'clearSel':S.sel=[];break;
+  case 'tryJob':S.view=v==='event'?(evs()[0]?(S.ev=evs()[0].id,'event'):'overview'):v==='company'?(S.co='c7','company'):v;S.tab='deals';break;
+  case 'undo':if(undoFn){undoFn();undoFn=null}document.querySelectorAll('.toast').forEach(x=>x.remove());break;
+  case 'closeM':modal();return;
+ }
+ render();
+});
+addEventListener('hashchange',()=>{S.deal=null;S.pv=null;S.tpo=null;document.body.classList.remove('navopen');fromHash();render();scrollTo(0,0)});
+fromHash();render();
+}
+</script>
+</body>
+</html>
